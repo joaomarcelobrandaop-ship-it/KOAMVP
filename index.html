@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- MVP DE PROSPECÇÃO — NÃO INDEXAR -->
+<meta name="robots" content="noindex">
+<title>KOA Pesca e Passeios — Pescarias e passeios em Ilhabela e Caraguatatuba</title>
+<meta name="description" content="Pesca esportiva embarcada, avistamento de baleias e passeios de lancha em Ilhabela, Caraguatatuba e São Sebastião. Nº 1 do TripAdvisor de Caraguatatuba.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath d='M15 50 Q40 25 65 45 L85 28 L80 50 L85 72 L65 55 Q40 75 15 50 Z' fill='%230B0C0D'/%3E%3Ccircle cx='30' cy='47' r='4' fill='%23FFFFFF'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700;6..12,800&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Paleta P&B da marca KOA Fishing (logo preto/branco) */
+  --deep:#0B0C0D; --mar:#17191B; --mar2:#26292C; --agua:#8A9296;
+  --coral:#101214; --coral-esc:#000000; --espuma:#F4F5F4; --areia:#ECEDEC;
+  --ink:#101214; --cinza:#5A6165; --sombra:0 12px 32px rgba(11,12,13,.12);
+  --radius:18px; --f-display:'Anton',sans-serif; --f-body:'Nunito Sans',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--f-body);font-size:16px;line-height:1.6;color:var(--ink);background:var(--espuma);overflow-x:hidden}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.12;letter-spacing:.3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.sec{padding:64px 0}
+.kicker{display:inline-block;font-weight:800;font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(11,12,13,.05);border:1px solid rgba(11,12,13,.25);padding:6px 14px;border-radius:999px;margin-bottom:14px}
+.sec-title{font-size:clamp(1.6rem,4.4vw,2.4rem);margin-bottom:10px}
+.sec-sub{color:var(--cinza);max-width:660px;margin-bottom:34px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:14px 26px;border-radius:999px;font-weight:800;font-size:1rem;text-decoration:none;border:0;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease}
+.btn:active{transform:scale(.97)}
+.btn-wa{background:var(--coral);color:#fff;box-shadow:0 8px 22px rgba(11,12,13,.3)}
+.btn-wa:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,12,13,.4)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-line{background:transparent;color:var(--mar);border:2px solid var(--agua)}
+.btn-line:hover{background:rgba(55,184,160,.12)}
+.ico-wa{width:20px;height:20px;flex:0 0 20px}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.fill-mark{background:#FFF3C4;border:1.5px dashed #D9A600;border-radius:8px;padding:2px 8px;font-weight:700;color:#7A5C00;font-size:.85em}
+
+/* ===== LOADER: peixe fisgando o anzol ===== */
+#loader{position:fixed;inset:0;z-index:9999;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;transition:opacity .45s ease}
+#loader.done{opacity:0;pointer-events:none}
+.sea-stage{position:relative;width:240px;height:160px;overflow:hidden}
+.lin{position:absolute;left:50%;top:0;width:2.5px;height:58px;background:#D9DDDF;transform-origin:top center;animation:bob 1.6s ease-in-out infinite}
+.hookk{position:absolute;left:calc(50% - 11px);top:52px;width:24px;height:30px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(9px)}}
+.fishy{position:absolute;left:-70px;top:86px;width:64px;height:38px;animation:swim 2.2s ease-in-out infinite}
+@keyframes swim{0%{transform:translateX(0) rotate(0)}45%{transform:translateX(150px) rotate(-4deg)}60%{transform:translateX(168px) rotate(-18deg) translateY(-14px)}75%{transform:translateX(190px) rotate(6deg) translateY(2px)}100%{transform:translateX(330px) rotate(0)}}
+.fishy .tailf{transform-box:fill-box;transform-origin:90% 50%;animation:tailwag .25s ease-in-out infinite alternate}
+@keyframes tailwag{from{transform:rotate(-14deg)}to{transform:rotate(14deg)}}
+.bub{position:absolute;bottom:8px;border-radius:50%;border:1.6px solid rgba(207,232,242,.6);animation:up 3s linear infinite}
+@keyframes up{to{transform:translateY(-150px);opacity:0}}
+.waterline{position:absolute;top:78px;left:0;width:200%;height:3px;background:repeating-linear-gradient(90deg,rgba(207,232,242,.5) 0 16px,transparent 16px 30px);animation:drift 2.2s linear infinite}
+@keyframes drift{to{transform:translateX(-46px)}}
+#loader p{font-family:var(--f-display);color:#D9DDDF;font-size:.95rem;letter-spacing:.06em}
+
+/* ===== HEADER ===== */
+header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,12,13,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:70px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
+.brand svg{width:36px;height:36px}
+.brand b{font-family:var(--f-display);font-weight:400;font-size:1.45rem;letter-spacing:.12em}
+.brand b .o{color:#fff}
+.menu{display:none;gap:24px;list-style:none}
+.menu a{text-decoration:none;font-weight:700;color:#DCE9EF;font-size:.95rem}
+.menu a:hover{color:var(--coral)}
+.nav .btn{min-height:44px;padding:10px 18px;font-size:.92rem}
+.nav-wa-label{display:none}
+.burger{display:inline-flex;flex-direction:column;gap:5px;background:none;border:0;padding:12px;cursor:pointer}
+.burger span{width:24px;height:2.6px;background:#fff;border-radius:3px}
+.mobile-menu{position:fixed;top:70px;left:0;right:0;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.1);padding:10px 4% 22px;display:none;z-index:99}
+.mobile-menu.open{display:block}
+.mobile-menu a{display:block;padding:14px 6px;font-weight:700;color:#fff;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.08)}
+@media(min-width:900px){.menu{display:flex}.burger{display:none}.nav-wa-label{display:inline}}
+
+/* ===== HERO ===== */
+.hero{position:relative;min-height:94vh;display:flex;align-items:center;color:#fff;overflow:hidden;padding-top:70px;background:linear-gradient(180deg,#0B0C0D 0%,#17191B 55%,#26292C 100%)}
+.hero-bg{position:absolute;inset:0}
+.hero-bg video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.5}
+.float-fish{position:absolute;opacity:.1;animation:floaty ease-in-out infinite alternate}
+@keyframes floaty{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-24px) rotate(5deg)}}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,13,.28) 0%,rgba(11,12,13,.62) 100%)}
+/* ===== Cena animada do hero: praia + lancha + pesca (P&B) ===== */
+.hero-bg .sun{position:absolute;top:14%;right:15%;width:140px;height:140px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.42),rgba(255,255,255,.05) 62%,transparent 70%);animation:sunGlow 7s ease-in-out infinite}
+@keyframes sunGlow{0%,100%{transform:scale(1);opacity:.7}50%{transform:scale(1.1);opacity:1}}
+.hero-bg .cloud{position:absolute;height:16px;width:120px;background:rgba(255,255,255,.09);border-radius:20px;filter:blur(3px)}
+.hero-bg .cloud::before{content:"";position:absolute;width:48px;height:48px;border-radius:50%;background:inherit;top:-22px;left:18px}
+.hero-bg .cloud::after{content:"";position:absolute;width:34px;height:34px;border-radius:50%;background:inherit;top:-14px;right:22px}
+.hero-bg .c1{top:20%;left:-140px;animation:cloudDrift 48s linear infinite}
+.hero-bg .c2{top:33%;left:-140px;width:80px;opacity:.7;animation:cloudDrift 66s linear infinite;animation-delay:-30s}
+@keyframes cloudDrift{to{transform:translateX(calc(100vw + 200px))}}
+.hero-bg .gull{position:absolute;width:26px;opacity:.5}
+.hero-bg .gull svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;animation:gullFlap 1.1s ease-in-out infinite}
+.hero-bg .g1{top:24%;left:12%;animation:gullDrift 34s linear infinite}
+.hero-bg .g2{top:30%;left:2%;width:18px;animation:gullDrift 44s linear infinite;animation-delay:-16s}
+.hero-bg .g2 svg{animation-duration:.9s}
+.hero-bg .g3{top:18%;left:26%;width:22px;animation:gullDrift 30s linear infinite;animation-delay:-22s}
+.hero-bg .g3 svg{animation-duration:1.25s}
+@keyframes gullFlap{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.5)}}
+@keyframes gullDrift{to{transform:translateX(72vw)}}
+.hero-bg .jump{position:absolute;bottom:20%;left:32%;width:34px;opacity:0;animation:fishJump 9s ease-in-out infinite}
+@keyframes fishJump{0%,84%,100%{opacity:0;transform:translateY(44px) rotate(38deg)}88%{opacity:.5;transform:translateY(-28px) rotate(-18deg)}92%{opacity:.5;transform:translateY(-40px) rotate(4deg)}96%{opacity:.25;transform:translateY(-6px) rotate(30deg)}}
+.hero-bg .boat{position:absolute;right:12%;bottom:25%;width:162px;opacity:.72;animation:boatDrift 26s ease-in-out infinite}
+.hero-bg .boat svg{animation:boatBob 3.4s ease-in-out infinite;transform-origin:50% 72%}
+@keyframes boatBob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-7px) rotate(2deg)}}
+@keyframes boatDrift{0%,100%{transform:translateX(24px)}50%{transform:translateX(-26px)}}
+/* Com vídeo real no fundo, esconde a cena ilustrada (evita poluição visual) */
+.hero-bg.has-video .sun,.hero-bg.has-video .cloud,.hero-bg.has-video .gull,.hero-bg.has-video .jump,.hero-bg.has-video .boat{display:none}
+.waves{position:absolute;left:0;right:0;bottom:-2px;height:110px;z-index:3;pointer-events:none;overflow:hidden}
+.waves svg{position:absolute;bottom:0;left:0;width:200%;height:100%}
+.w1{animation:wave 9s linear infinite;opacity:.5}
+.w2{animation:wave 6s linear infinite reverse;opacity:.8}
+@keyframes wave{to{transform:translateX(-50%)}}
+.hero-content{position:relative;z-index:4;padding:70px 0 150px;max-width:760px}
+.hero-badge{display:inline-flex;align-items:center;gap:9px;background:#fff;color:var(--deep);font-weight:800;font-size:.82rem;padding:8px 16px;border-radius:999px;margin-bottom:18px;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.hero-badge svg{width:18px;height:18px}
+.hero-content h1{font-size:clamp(2rem,6vw,3.7rem);margin:6px 0 16px;text-transform:uppercase}
+.hero-content h1 .hl{color:#fff;text-decoration:underline wavy rgba(255,255,255,.65) 3px;text-underline-offset:10px}
+.hero-content p.lead{font-size:clamp(1rem,2.3vw,1.18rem);color:rgba(255,255,255,.88);max-width:600px;margin-bottom:28px}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px}
+
+/* ===== PROVA SOCIAL ===== */
+.proofbar{position:relative;z-index:5;margin-top:-78px}
+.proof-card{display:grid;grid-template-columns:1fr;gap:18px;background:#fff;border-radius:var(--radius);box-shadow:var(--sombra);padding:26px 28px;text-decoration:none}
+.proof-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px}
+.stars{display:flex;gap:3px}.stars svg{width:22px;height:22px}
+.proof-big{font-size:1.6rem;font-weight:400;font-family:var(--f-display);color:var(--ink);line-height:1.1}
+.proof-lbl{font-size:.85rem;color:var(--cinza);font-weight:600}
+.proof-div{display:none;width:1px;background:rgba(18,36,48,.1)}
+@media(min-width:780px){.proofbar .proof-card{grid-template-columns:auto 1px auto 1px auto 1px auto;justify-content:center;align-items:center;gap:32px}.proof-div{display:block;height:54px}}
+
+/* ===== SAÍDAS (cards estilo Legacy/Travel2Fish) ===== */
+#saidas{background:var(--espuma)}
+.trips{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:700px){.trips{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.trips{grid-template-columns:repeat(3,1fr)}}
+.trip{position:relative;background:#fff;border-radius:var(--radius);box-shadow:var(--sombra);overflow:hidden;display:flex;flex-direction:column}
+.trip-top{position:relative;padding:26px 22px 20px;color:#fff;min-height:130px;display:flex;flex-direction:column;justify-content:flex-end}
+.trip-top .esp{font-size:.72rem;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.85);margin-bottom:6px}
+.trip-top h3{font-size:1.25rem;text-transform:uppercase}
+.trip-top .t-ico{position:absolute;top:16px;right:16px;width:44px;height:44px;opacity:.9}
+.trip-tag{position:absolute;top:16px;left:16px;background:#fff;color:#0B0C0D;font-size:.68rem;font-weight:800;letter-spacing:.08em;padding:4px 11px;border-radius:999px;text-transform:uppercase}
+.trip-body{padding:18px 22px 22px;display:flex;flex-direction:column;gap:12px;flex:1}
+.trip-meta{display:flex;flex-wrap:wrap;gap:8px}
+.trip-meta span{font-size:.76rem;font-weight:700;color:var(--ink);background:rgba(11,12,13,.05);border:1px solid rgba(11,12,13,.22);padding:4px 10px;border-radius:999px}
+.trip-price{margin-top:auto}
+.trip-price .val{font-family:var(--f-display);font-size:1.35rem;color:var(--ink)}
+.trip-price small{display:block;color:var(--cinza);font-weight:600;font-size:.8rem}
+.trip .btn{width:100%;min-height:48px;font-size:.95rem}
+
+/* ===== ESPÉCIES ===== */
+#especies{background:var(--deep);color:#fff;padding:48px 0}
+.esp-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;text-align:center}
+@media(min-width:760px){.esp-row{grid-template-columns:repeat(6,1fr)}}
+.esp-item svg{width:64px;height:44px;margin:0 auto 8px}
+.esp-item b{font-size:.85rem;letter-spacing:.04em}
+.esp-item small{display:block;color:rgba(255,255,255,.55);font-size:.72rem;font-weight:600}
+
+/* ===== GUIA ===== */
+#guia{background:#fff}
+.guia-grid{display:grid;gap:30px;align-items:center}
+@media(min-width:880px){.guia-grid{grid-template-columns:.9fr 1.1fr}}
+.guia-art{background:linear-gradient(160deg,var(--mar) 0%,var(--mar2) 100%);border-radius:var(--radius);color:#fff;padding:34px;position:relative;overflow:hidden;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.guia-art .g-badge{position:absolute;top:20px;left:20px;background:#fff;color:var(--deep);font-weight:800;font-size:.75rem;padding:6px 12px;border-radius:999px}
+.guia-art h3{font-size:1.8rem;text-transform:uppercase}
+.guia-art p{color:rgba(255,255,255,.8)}
+.guia-pontos{list-style:none;display:grid;gap:14px;margin:18px 0 24px}
+.guia-pontos li{display:flex;gap:12px;align-items:flex-start;font-weight:600}
+.guia-pontos li::before{content:"✓";flex:0 0 24px;height:24px;border-radius:50%;background:rgba(11,12,13,.07);color:#0B0C0D;font-weight:800;display:flex;align-items:center;justify-content:center;font-size:.85rem;margin-top:2px}
+
+/* ===== INCLUSO (blocos Kingfish) ===== */
+#incluso{background:var(--areia)}
+.inc-grid{display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:700px){.inc-grid{grid-template-columns:repeat(2,1fr)}}
+.inc{background:#fff;border-radius:14px;padding:20px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 6px 18px rgba(7,31,48,.07)}
+.inc svg{width:30px;height:30px;flex:0 0 30px;stroke:var(--coral-esc)}
+.inc b{display:block;margin-bottom:2px}
+.inc p{font-size:.92rem;color:var(--cinza)}
+
+/* ===== DEPOIMENTOS ===== */
+.dep-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-bottom:26px}
+@media(min-width:860px){.dep-grid{grid-template-columns:repeat(3,1fr)}}
+.dep{background:#fff;border-radius:var(--radius);box-shadow:var(--sombra);padding:24px;display:flex;flex-direction:column}
+.dep .stars{margin-bottom:10px}
+.dep p{font-size:.95rem;margin-bottom:14px}
+.dep b{font-size:.9rem}.dep small{display:block;color:var(--cinza);font-weight:600}
+.dep .flag{font-size:1rem}
+
+/* ===== FAQ ===== */
+#faq{background:#fff}
+.faq-item{border-bottom:1px solid rgba(18,36,48,.1)}
+.faq-item button{width:100%;background:none;border:0;font:inherit;font-weight:800;color:var(--ink);text-align:left;padding:18px 40px 18px 4px;cursor:pointer;position:relative;font-size:1rem}
+.faq-item button::after{content:"+";position:absolute;right:8px;top:50%;transform:translateY(-50%);font-family:var(--f-display);font-size:1.2rem;color:var(--coral);transition:transform .25s}
+.faq-item.open button::after{transform:translateY(-50%) rotate(45deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--cinza)}
+.faq-item.open .faq-a{max-height:260px}
+.faq-a p{padding:0 4px 18px}
+
+/* ===== CONTATO ===== */
+#contato{background:var(--espuma)}
+.contato-grid{display:grid;gap:26px}
+@media(min-width:880px){.contato-grid{grid-template-columns:1.1fr .9fr}}
+.info-card{background:#fff;border-radius:var(--radius);box-shadow:var(--sombra);padding:28px}
+.info-card h3{font-family:var(--f-body);font-weight:800;font-size:1.05rem;margin:18px 0 6px;display:flex;align-items:center;gap:8px}
+.info-card h3:first-child{margin-top:0}
+.info-card h3 svg{width:20px;height:20px;stroke:var(--coral-esc)}
+.info-card p{color:var(--cinza)}
+.cta-final{background:linear-gradient(160deg,var(--deep),var(--mar2));border-radius:var(--radius);color:#fff;padding:34px;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.cta-final h3{font-size:1.6rem;text-transform:uppercase}
+.cta-final p{color:rgba(255,255,255,.85)}
+.contato-botoes{display:flex;flex-direction:column;gap:12px;margin-top:8px}
+.contato-botoes .btn{width:100%}
+.btn-branco{background:#fff;color:var(--deep)}
+
+/* ===== FOOTER + FLUTUANTE ===== */
+footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-size:.9rem}
+.foot{display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.foot b{font-family:var(--f-display);font-weight:400;letter-spacing:.12em;color:#fff;font-size:1.2rem}
+.foot b .o{color:#fff}
+#wa-float{position:fixed;right:18px;bottom:18px;z-index:90;width:60px;height:60px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 24px rgba(0,0,0,.35);text-decoration:none;animation:pulse 2.4s ease-in-out infinite}
+#wa-float svg{width:32px;height:32px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.07)}}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .reveal{opacity:1;transform:none}
+  .faq-a{transition:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOADER: peixe fisgando o anzol ===== -->
+<div id="loader" role="status" aria-label="Carregando">
+  <div class="sea-stage">
+    <div class="waterline"></div>
+    <div class="lin"></div>
+    <svg class="hookk" viewBox="0 0 24 30"><path d="M12 0 v14 a7 7 0 1 0 10 6" fill="none" stroke="#D9DDDF" stroke-width="2.6" stroke-linecap="round"/></svg>
+    <svg class="fishy" viewBox="0 0 64 38">
+      <path class="tailf" d="M46 19 L62 6 L58 19 L62 32 Z" fill="#F4F5F4"/>
+      <ellipse cx="26" cy="19" rx="24" ry="13" fill="#F4F5F4"/>
+      <circle cx="12" cy="16" r="2.8" fill="#0B0C0D"/>
+      <path d="M20 8 Q26 2 32 8" fill="none" stroke="#B9BEC1" stroke-width="3" stroke-linecap="round"/>
+    </svg>
+    <span class="bub" style="left:36%;width:8px;height:8px;animation-delay:.3s"></span>
+    <span class="bub" style="left:55%;width:12px;height:12px;animation-delay:1.1s"></span>
+    <span class="bub" style="left:70%;width:6px;height:6px;animation-delay:1.9s"></span>
+  </div>
+  <p>Preparando a isca…</p>
+</div>
+
+<!-- ===== HEADER ===== -->
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#inicio" aria-label="KOA — início">
+      <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M15 50 Q40 25 65 45 L85 28 L80 50 L85 72 L65 55 Q40 75 15 50 Z" fill="#FFFFFF"/><circle cx="30" cy="47" r="4" fill="#0B0C0D"/></svg>
+      <b>K<span class="o">O</span>A <small style="font-family:var(--f-body);font-weight:700;font-size:.6rem;letter-spacing:.4em;opacity:.75">FISHING</small></b>
+    </a>
+    <ul class="menu">
+      <li><a href="#saidas">Pescarias &amp; Passeios</a></li>
+      <li><a href="#guia">O Guia</a></li>
+      <li><a href="#album">Álbum de Troféus</a></li>
+      <li><a href="#avaliacoes">Avaliações</a></li>
+      <li><a href="#faq">Dúvidas</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+    <a class="btn btn-wa" data-wa="geral" href="#">
+      <svg class="ico-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>
+      <span class="nav-wa-label">Reservar</span>
+    </a>
+    <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="#saidas">Pescarias &amp; Passeios</a>
+  <a href="#guia">O Guia</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#faq">Dúvidas</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section class="hero" id="inicio">
+  <div class="hero-bg" id="heroBg">
+    <div class="sun"></div>
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+    <div class="gull g1"><svg viewBox="0 0 26 12"><path d="M1 8 Q6.5 1 13 8 Q19.5 1 25 8"/></svg></div>
+    <div class="gull g2"><svg viewBox="0 0 26 12"><path d="M1 8 Q6.5 1 13 8 Q19.5 1 25 8"/></svg></div>
+    <div class="gull g3"><svg viewBox="0 0 26 12"><path d="M1 8 Q6.5 1 13 8 Q19.5 1 25 8"/></svg></div>
+    <svg class="jump" viewBox="0 0 64 38" fill="#fff"><path d="M46 19 L62 6 L58 19 L62 32 Z"/><ellipse cx="26" cy="19" rx="24" ry="13"/><circle cx="12" cy="16" r="2.6" fill="#0B0C0D"/></svg>
+    <div class="boat">
+      <svg viewBox="0 0 170 96" fill="#fff">
+        <path d="M118 40 L162 10" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+        <path d="M162 10 Q165 30 156 44" stroke="rgba(255,255,255,.5)" stroke-width="1.3" fill="none"/>
+        <circle cx="110" cy="29" r="6"/>
+        <path d="M110 35 L110 55 M110 42 L119 40 M110 55 L104 67 M110 55 L116 67" stroke="#fff" stroke-width="4.2" fill="none" stroke-linecap="round"/>
+        <path d="M58 66 L64 50 L86 50 L92 66 Z"/>
+        <path d="M14 66 L156 66 Q146 82 112 82 L46 82 Q22 82 14 66 Z"/>
+      </svg>
+    </div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="wrap hero-content">
+    <span class="hero-badge">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#34E0A1"/><circle cx="7.5" cy="12" r="3.4" fill="#071F30"/><circle cx="16.5" cy="12" r="3.4" fill="#071F30"/><circle cx="7.5" cy="12" r="1.3" fill="#fff"/><circle cx="16.5" cy="12" r="1.3" fill="#fff"/></svg>
+      Nº 1 do TripAdvisor de Caraguatatuba · 5,0 ★
+    </span>
+    <h1>O mar do litoral norte <span class="hl">do jeito que você sonhou</span></h1>
+    <p class="lead">Pesca esportiva embarcada, avistamento de baleias e passeios de lancha em Ilhabela, Caraguatatuba e São Sebastião — com guia experiente e roteiros personalizados.</p>
+    <div class="hero-cta">
+      <a class="btn btn-wa" data-wa="geral" href="#">
+        <svg class="ico-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>
+        Reservar pelo WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#saidas">Ver pescarias e passeios</a>
+    </div>
+  </div>
+  <div class="waves">
+    <svg class="w1" viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 60 Q150 20 300 60 T600 60 T900 60 T1200 60 V110 H0 Z M1200 60 Q1350 20 1500 60 T1800 60 T2100 60 T2400 60 V110 H1200 Z" fill="#F3F7F8" opacity=".35"/></svg>
+    <svg class="w2" viewBox="0 0 1200 110" preserveAspectRatio="none"><path d="M0 75 Q150 45 300 75 T600 75 T900 75 T1200 75 V110 H0 Z M1200 75 Q1350 45 1500 75 T1800 75 T2100 75 T2400 75 V110 H1200 Z" fill="#F3F7F8"/></svg>
+  </div>
+</section>
+
+<!-- ===== PROVA SOCIAL ===== -->
+<div class="wrap proofbar">
+  <a class="proof-card" id="tripLink" href="#" target="_blank" rel="noopener">
+    <div class="proof-item">
+      <div class="stars">
+        <svg viewBox="0 0 24 24"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>
+        <svg viewBox="0 0 24 24"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>
+      </div>
+      <span class="proof-big">5,0</span>
+      <span class="proof-lbl">no TripAdvisor · nota máxima</span>
+    </div>
+    <div class="proof-div"></div>
+    <div class="proof-item"><span class="proof-big">Nº 1</span><span class="proof-lbl">de 13 atividades de Caraguatatuba</span></div>
+    <div class="proof-div"></div>
+    <div class="proof-item"><span class="proof-big">🇧🇷 🇺🇸</span><span class="proof-lbl">turistas do Brasil e do exterior</span></div>
+    <div class="proof-div"></div>
+    <div class="proof-item"><span class="proof-big">3 cidades</span><span class="proof-lbl">embarque em Caraguá, Ilhabela e São Seba</span></div>
+  </a>
+</div>
+
+<!-- ===== SAÍDAS ===== -->
+<section class="sec" id="saidas">
+  <div class="wrap">
+    <span class="kicker reveal">Pescarias &amp; Passeios</span>
+    <h2 class="sec-title reveal">Escolha a sua próxima história de mar</h2>
+    <p class="sec-sub reveal">Roteiros personalizados, do pescador raiz à família com pet. Toque no cartão e reserve direto no WhatsApp.</p>
+    <div class="trips" id="tripsGrid"></div>
+    <p style="text-align:center;color:var(--cinza);font-size:.85rem;margin-top:18px" class="reveal">Valores por embarcação ou por pessoa conforme o roteiro — confirme condições e datas pelo WhatsApp.</p>
+  </div>
+</section>
+
+<!-- ===== ESPÉCIES ===== -->
+<section id="especies">
+  <div class="wrap">
+    <div class="esp-row">
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><ellipse cx="24" cy="22" rx="14" ry="9" fill="#E7E9EA"/><path d="M36 22 L52 12 M36 22 L54 22 M36 22 L52 32 M36 22 L46 8 M36 22 L46 36" stroke="#E7E9EA" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="20" r="2.5" fill="#071F30"/></svg><b>Lula</b><small>pesca noturna e diurna</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M50 22 L62 12 L59 22 L62 32 Z" fill="#D3D7D9"/><ellipse cx="28" cy="22" rx="22" ry="10" fill="#D3D7D9"/><circle cx="12" cy="19" r="2.5" fill="#071F30"/></svg><b>Anchova</b><small>a fórmula 1 da costeira</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M48 22 L62 10 L58 22 L62 34 Z" fill="#C0C5C8"/><ellipse cx="27" cy="22" rx="21" ry="9" fill="#C0C5C8"/><path d="M10 18 Q28 12 44 18" stroke="#8A9296" stroke-width="2.4" fill="none"/><circle cx="11" cy="20" r="2.4" fill="#071F30"/></svg><b>Sororoca</b><small>a estrela do inverno</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M48 22 L62 8 L59 22 L62 36 Z" fill="#AEB4B7"/><ellipse cx="27" cy="22" rx="21" ry="10" fill="#AEB4B7"/><path d="M14 14 Q24 8 34 14" stroke="#7E868A" stroke-width="3" fill="none"/><circle cx="11" cy="20" r="2.4" fill="#071F30"/></svg><b>Bonito</b><small>briga garantida</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M46 22 L60 12 L57 22 L60 32 Z" fill="#DFE2E3"/><ellipse cx="26" cy="22" rx="20" ry="11" fill="#DFE2E3"/><circle cx="12" cy="19" r="4" fill="#071F30"/><circle cx="12" cy="19" r="1.6" fill="#fff"/></svg><b>Olhudão</b><small>o troféu do gringo</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M20 30 Q32 6 56 12 Q50 22 56 32 Q32 38 20 30 Z" fill="#CDD2D4"/><path d="M20 30 Q12 26 6 30 Q10 34 20 30 Z" fill="#CDD2D4"/><circle cx="46" cy="18" r="2.4" fill="#071F30"/></svg><b>Baleia-jubarte</b><small>avistamento jun–ago</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== O GUIA ===== -->
+<section class="sec" id="guia">
+  <div class="wrap guia-grid">
+    <div class="guia-art reveal">
+      <span class="g-badge">SEU GUIA</span>
+      <h3>Guia Vitor</h3>
+      <p>"O guia Vitor é muito simpático e ainda fez uma parada de cortesia na paradisíaca Praia do Eustáquio" — avaliação real no TripAdvisor.</p>
+    </div>
+    <div class="reveal">
+      <span class="kicker">Quem te leva pro mar</span>
+      <h2 class="sec-title">Pescaria com quem conhece cada pedra da costeira</h2>
+      <ul class="guia-pontos">
+        <li>Nº 1 do TripAdvisor de Caraguatatuba, com nota máxima em todas as avaliações</li>
+        <li>Testador de campo da Xesta Brasil (jigs japoneses) — pesca com artificiais de verdade</li>
+        <li>Já guiou turistas internacionais — tem avaliação em inglês elogiando a pescaria de lula</li>
+        <li>Lancha limpa e organizada, "nota 1000 para toda a equipe", segundo os clientes</li>
+        <li>Paradas de cortesia em praias selvagens como Eustáquio e Bonete</li>
+      </ul>
+      <a class="btn btn-wa" data-wa="guia" href="#"><svg class="ico-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>Falar com o Vitor</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INCLUSO ===== -->
+<section class="sec" id="incluso">
+  <div class="wrap">
+    <span class="kicker reveal">Sem letra miúda</span>
+    <h2 class="sec-title reveal">O que vai junto na sua saída</h2>
+    <p class="sec-sub reveal">Transparência antes de embarcar — confirme os detalhes do seu roteiro pelo WhatsApp.</p>
+    <div class="inc-grid">
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 19c0-6 2-11 6-11s6 5 6 11M12 8V4M9 4h6"/></svg><div><b>Lancha equipada e organizada</b><p>"Extremamente limpa e organizada" — palavra de cliente. <span class="fill-mark">[Modelo e capacidade: confirmar com a KOA]</span></p></div></div>
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Roteiro personalizado</b><p>Saídas montadas para o seu grupo — pescaria raiz, família ou misto com parada em praia.</p></div></div>
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg><div><b>Equipamentos de pesca</b><p><span class="fill-mark">[O que está incluso — varas, iscas, gelo: confirmar com a KOA]</span></p></div></div>
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Pagamento facilitado</b><p>Passeios com pagamento no cartão de crédito. Condições da pescaria direto com o guia.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== ÁLBUM DE TROFÉUS (teaser) ===== -->
+<section class="sec" id="album" style="background:var(--deep);color:#fff">
+  <div class="wrap">
+    <span class="kicker reveal" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#E8EAEB">Exclusivo KOA</span>
+    <h2 class="sec-title reveal">Álbum de Troféus: seja o primeiro a fisgar</h2>
+    <p class="sec-sub reveal" style="color:rgba(255,255,255,.75)">Cada espécie do litoral tem <b style="color:#fff">um único dono para sempre</b>: quem fisgar primeiro com a KOA. Três já têm dono — <b style="color:#fff">14 continuam vagas</b>.</p>
+    <div class="album-teaser reveal">
+      <figure class="tcard"><img src="fotos/olhudao.jpg" alt="Olhudão — capturado por @772tyshon" onerror="this.closest('figure').style.display='none'"><figcaption><b>Olhudão</b><small>🥇 @772tyshon · Flórida 🇺🇸</small></figcaption></figure>
+      <figure class="tcard"><img src="fotos/peixe-pedra.jpg" alt="Peixe-pedra — registro da KOA" onerror="this.closest('figure').style.display='none'"><figcaption><b>Peixe-pedra</b><small>🥇 @koa.fishing · jig Xesta</small></figcaption></figure>
+      <figure class="tcard"><img src="fotos/garoupa.jpg" alt="Garoupa — registro da KOA" onerror="this.closest('figure').style.display='none'"><figcaption><b>Garoupa</b><small>🥇 @koa.fishing</small></figcaption></figure>
+      <a class="tcard tcard-locked" id="openAlbum" href="mural-recordes-demo.html"><span class="tlock">🔒</span><b>+14 espécies vagas</b><small>anchova, sororoca, lula, atum, wahoo…</small><span class="tgo">Ver o álbum completo →</span></a>
+    </div>
+  </div>
+</section>
+<style>
+.album-teaser{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(min-width:860px){.album-teaser{grid-template-columns:repeat(4,1fr)}}
+.tcard{position:relative;border-radius:16px;overflow:hidden;background:#17191B;border:1px solid rgba(255,255,255,.12);margin:0;display:flex;flex-direction:column}
+.tcard img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.tcard figcaption{padding:12px 14px}
+.tcard b{display:block;font-size:1rem}
+.tcard small{color:rgba(255,255,255,.65);font-weight:600}
+.tcard-locked{align-items:center;justify-content:center;text-align:center;text-decoration:none;color:#fff;padding:22px 16px;gap:6px;border-style:dashed;border-color:rgba(255,255,255,.3);transition:background .2s}
+.tcard-locked:hover{background:rgba(255,255,255,.07)}
+.tcard-locked .tlock{font-size:1.6rem}
+.tcard-locked .tgo{margin-top:8px;font-weight:800;color:#fff;border-bottom:2px solid rgba(255,255,255,.5);padding-bottom:2px;font-size:.9rem}
+/* Overlay do álbum completo (abre por cima, sem trocar de página) */
+#albumOverlay{position:fixed;inset:0;z-index:300;background:rgba(8,9,10,.96);display:none;overflow-y:auto;padding:24px 4% 60px}
+#albumOverlay.open{display:block}
+.ao-top{display:flex;align-items:center;justify-content:space-between;gap:14px;max-width:1120px;margin:0 auto 6px}
+.ao-top h2{color:#fff;font-size:clamp(1.3rem,3.5vw,2rem)}
+.ao-close{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;min-width:44px;min-height:44px;font-size:1.3rem;font-weight:800;cursor:pointer}
+.ao-sub{color:rgba(255,255,255,.65);max-width:1120px;margin:0 auto 22px;font-weight:600}
+.ao-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:1120px;margin:0 auto}
+@media(min-width:700px){.ao-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:1000px){.ao-grid{grid-template-columns:repeat(4,1fr)}}
+.ao-card{border-radius:14px;overflow:hidden;background:#17191B;border:1px solid rgba(255,255,255,.12);color:#fff}
+.ao-card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.ao-card .ao-body{padding:10px 12px}
+.ao-card b{display:block;font-size:.95rem}
+.ao-card small{color:rgba(255,255,255,.6);font-weight:600;font-size:.75rem}
+.ao-card.vaga{border-style:dashed;border-color:rgba(255,255,255,.28);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;min-height:150px;padding:16px;gap:4px}
+.ao-card.vaga .cad{font-size:1.5rem;opacity:.7}
+.ao-card.vaga a{color:#fff;font-weight:800;font-size:.8rem;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.45);margin-top:6px}
+</style>
+
+<!-- ===== AVALIAÇÕES ===== -->
+<section class="sec" id="avaliacoes">
+  <div class="wrap">
+    <span class="kicker reveal">Avaliações reais</span>
+    <h2 class="sec-title reveal">Quem já pescou com a KOA</h2>
+    <p class="sec-sub reveal">Todas públicas e verificáveis no TripAdvisor — incluindo turista internacional.</p>
+    <div class="dep-grid" id="depGrid"></div>
+    <div style="text-align:center" class="reveal">
+      <a class="btn btn-line" id="tripLink2" href="#" target="_blank" rel="noopener">Ver no TripAdvisor</a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="sec" id="faq">
+  <div class="wrap">
+    <span class="kicker reveal">Dúvidas frequentes</span>
+    <h2 class="sec-title reveal">Antes de embarcar</h2>
+    <div id="faqList" style="margin-top:20px"></div>
+  </div>
+</section>
+
+<!-- ===== CONTATO ===== -->
+<section class="sec" id="contato">
+  <div class="wrap">
+    <span class="kicker reveal">Contato</span>
+    <h2 class="sec-title reveal">Bora pro mar?</h2>
+    <div class="contato-grid" style="margin-top:26px">
+      <div class="info-card reveal">
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ponto de saída</h3>
+        <p>Rio Juqueriquerê (região do Porto Novo), Caraguatatuba – SP</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a7 7 0 0 1 14 0v4M7 21h10a2 2 0 0 0 2-2v-8H5v8a2 2 0 0 0 2 2z"/></svg>Embarques</h3>
+        <p>Caraguatatuba · Ilhabela · São Sebastião (combine o melhor ponto pelo WhatsApp)</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Instagram</h3>
+        <p><a id="igFish" href="#" target="_blank" rel="noopener" style="font-weight:800;color:var(--mar)">@koa.fishing</a> (pescarias) · <a id="igTours" href="#" target="_blank" rel="noopener" style="font-weight:800;color:var(--mar)">@koa.tours.ilhabela</a> (passeios e baleias)</p>
+      </div>
+      <div class="cta-final reveal">
+        <h3>Sua história de mar começa aqui</h3>
+        <p>Chama no WhatsApp, conta o que você quer viver — pescaria, baleias ou um dia de praia de lancha — e a KOA monta o roteiro.</p>
+        <div class="contato-botoes">
+          <a class="btn btn-branco" data-wa="final" href="#"><svg class="ico-wa" viewBox="0 0 24 24" fill="#071F30"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>Chamar no WhatsApp</a>
+          <a class="btn btn-ghost" id="tripLink3" href="#" target="_blank" rel="noopener">Nossas avaliações no TripAdvisor</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <b>K<span class="o">O</span>A</b>
+    <span>Pesca e Passeios · Ilhabela · Caraguatatuba · São Sebastião</span>
+    <span>Saídas do Rio Juqueriquerê, Caraguatatuba – SP</span>
+    <span>© <span id="ano"></span> KOA Pesca e Passeios. Todos os direitos reservados.</span>
+  </div>
+</footer>
+
+<!-- ===== OVERLAY: Álbum de Troféus completo ===== -->
+<div id="albumOverlay" role="dialog" aria-label="Álbum de Troféus completo">
+  <div class="ao-top">
+    <h2>🏆 Álbum de Troféus — KOA</h2>
+    <button class="ao-close" id="aoClose" aria-label="Fechar">✕</button>
+  </div>
+  <p class="ao-sub">Cada espécie tem <b style="color:#fff">um único dono</b>: quem foi o primeiro a fisgar com a KOA. <b style="color:#fff">3 conquistadas · 14 vagas.</b> Fisgou uma vaga? Ela leva o seu nome — para sempre. 🎣</p>
+  <div class="ao-grid" id="aoGrid"></div>
+</div>
+
+<a id="wa-float" data-wa="geral" href="#" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>
+</a>
+
+<script>
+/* ==================================================================
+   CONFIG — dados reais da KOA (fontes: TripAdvisor, IG, Facebook,
+   PescaConnect — ver briefing/auto-briefing-koa.md). Editável.
+   ================================================================== */
+const CONFIG = {
+  whatsapp: "5512991495224",         // wa.me da bio do IG = tel do Facebook
+  igFish: "koa.fishing",
+  igTours: "koa.tours.ilhabela",
+  tripadvisorUrl: "https://www.tripadvisor.com.br/Attraction_Review-g675037-d28779646-Reviews-KOA_Pesca_e_Passeios-Caraguatatuba_State_of_Sao_Paulo.html",
+  heroVideoUrl: "por-do-sol.mp4",    // pôr do sol dourado sobre o mar (Pexels, autor Julio/id 31693510, licença livre). Cortado p/ 14s e comprimido a 3MB. Trocar por vídeo REAL da KOA quando houver.
+
+  // Saídas — preço SÓ onde é público (PescaConnect / post do IG).
+  saidas: [
+    { nome: "Costeira Platina", especie: "Anchova · Olhete · Bonito", grad: "linear-gradient(150deg,#0B0C0D,#2C3033)",
+      tag: "A MAIS PEDIDA", ico: "peixe", meta: ["Barco fechado", "Saída Caraguá"],
+      preco: "R$ 2.820", precoSub: "barco fechado · anunciado no PescaConnect", wa: "costeira" },
+    { nome: "Pesca de Lula", especie: "Lula · noturna ou de manhã", grad: "linear-gradient(150deg,#1A1C1E,#3E4448)",
+      tag: "", ico: "lula", meta: ["Temporada", "Iscas próprias"],
+      preco: "Consultar", precoSub: "valor e datas pelo WhatsApp", wa: "lula" },
+    { nome: "Sororoca de Inverno", especie: "Sororoca · temporada jun–ago", grad: "linear-gradient(150deg,#141618,#33383B)",
+      tag: "TEMPORADA", ico: "peixe", meta: ["Costeira", "Inverno"],
+      preco: "Consultar", precoSub: "valor e datas pelo WhatsApp", wa: "sororoca" },
+    { nome: "Jigging & Artificiais", especie: "Olhudão · Bonito · Xaréu", grad: "linear-gradient(150deg,#101214,#2A2E30)",
+      tag: "", ico: "isca", meta: ["Light jigging", "Parceria Xesta"],
+      preco: "Consultar", precoSub: "valor e datas pelo WhatsApp", wa: "jigging" },
+    { nome: "Baleias-Jubarte", especie: "Avistamento · golfinhos · pinguins", grad: "linear-gradient(150deg,#17191B,#454B4F)",
+      tag: "JUN–AGO", ico: "baleia", meta: ["9h às 15h", "Parada em praia", "Pet friendly 🐾"],
+      preco: "R$ 300", precoSub: "a partir de, por pessoa · cartão aceito", wa: "baleias" },
+    { nome: "Passeio de Lancha", especie: "Praias selvagens · snorkel · família", grad: "linear-gradient(150deg,#212426,#4E555A)",
+      tag: "PET FRIENDLY", ico: "sol", meta: ["Roteiro personalizado", "3 pontos de embarque"],
+      preco: "Consultar", precoSub: "valor por roteiro pelo WhatsApp", wa: "passeio" }
+  ],
+
+  // Depoimentos VERBATIM do TripAdvisor (públicos e verificáveis)
+  depoimentos: [
+    { texto: "“Uma das melhores pescarias que já fiz em Ilhabela, muito peixe e muita diversão. O guia Vitor é muito simpático e ainda fez uma parada de cortesia na paradisíaca Praia do Eustáquio.”", autor: "Luiza B", fonte: "TripAdvisor · out/2024", flag: "🇧🇷" },
+    { texto: "“Um excelente guia para pesca e passeios, educado e prestativo. Lancha extremamente limpa e organizada, nota 1000 para toda a equipe.”", autor: "geeh a", fonte: "TripAdvisor · jul/2024", flag: "🇧🇷" },
+    { texto: "“Great experience fishing with Victor. Got there in the morning and fished for squid and around all the islands... would go back if I was in Brazil again.”", autor: "Tyshon C — Flórida, EUA", fonte: "TripAdvisor · fev/2026", flag: "🇺🇸" }
+  ],
+
+  faq: [
+    { q: "De onde saem os passeios e pescarias?", a: "A base é o Rio Juqueriquerê (Porto Novo), em Caraguatatuba — mas dá para combinar embarque em Ilhabela ou São Sebastião pelo WhatsApp." },
+    { q: "Nunca pesquei. Posso ir mesmo assim?", a: "Pode! Os roteiros são personalizados e o guia acompanha tudo — dos primeiros arremessos à foto com o peixe. Grupos mistos podem dividir pescaria com parada em praia." },
+    { q: "Posso levar meu pet?", a: "Nos passeios, sim — a KOA é pet friendly 🐾. Para pescarias, combine antes pelo WhatsApp." },
+    { q: "O que devo levar?", a: "Protetor solar, boné, óculos escuros e roupa leve são o básico. [PREENCHER: lista completa e o que já vai incluso — confirmar com a KOA]" },
+    { q: "E se o tempo virar?", a: "[PREENCHER: política de mau tempo/remarcação — confirmar com a KOA. A segurança vem sempre em primeiro lugar.]" },
+    { q: "Como pago?", a: "Passeios aceitam cartão de crédito. Condições de pescarias e sinal de reserva direto com o guia no WhatsApp." }
+  ],
+
+  mensagens: {
+    geral:    "Olá! Vi o site da KOA e quero montar um roteiro. 🎣",
+    costeira: "Olá! Quero saber datas da pescaria Costeira Platina (barco fechado).",
+    lula:     "Olá! Quero saber sobre a pesca de lula — datas e valores.",
+    sororoca: "Olá! Quero saber sobre a pescaria de sororoca — datas e valores.",
+    jigging:  "Olá! Quero uma saída de jigging/iscas artificiais — datas e valores.",
+    baleias:  "Olá! Quero reservar o passeio de avistamento de baleias. 🐋",
+    passeio:  "Olá! Quero um passeio de lancha — pode me passar roteiros e valores?",
+    guia:     "Olá, Vitor! Vi o site da KOA e quero montar uma saída com você. 🎣",
+    final:    "Olá! Vi o site da KOA e quero montar um roteiro. 🎣"
+  }
+};
+
+const INTEGRACOES = { GA4_ID:"", PIXEL_ID:"", FORMSPREE:"", PLANILHA_URL:"", AGENDA_URL:"" };
+
+/* ============================ MOTOR ============================ */
+(function(){
+  const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
+  const reduzMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const waLink = m => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
+
+  $$("[data-wa]").forEach(a => { a.href = waLink(CONFIG.mensagens[a.dataset.wa] || CONFIG.mensagens.geral); a.target="_blank"; a.rel="noopener"; });
+  ["tripLink","tripLink2","tripLink3"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CONFIG.tripadvisorUrl; });
+  $("#igFish").href  = "https://instagram.com/" + CONFIG.igFish;
+  $("#igTours").href = "https://instagram.com/" + CONFIG.igTours;
+  $("#ano").textContent = new Date().getFullYear();
+
+  /* Hero: vídeo real (se houver) */
+  if (CONFIG.heroVideoUrl) {
+    const v = document.createElement("video");
+    v.src = CONFIG.heroVideoUrl; v.autoplay = v.muted = v.loop = v.playsInline = true;
+    v.setAttribute("muted",""); v.setAttribute("playsinline","");
+    $("#heroBg").prepend(v);
+    $("#heroBg").classList.add("has-video");
+  }
+
+  /* Cards de saídas */
+  const ICO = {
+    peixe: '<svg viewBox="0 0 64 38" fill="#fff" opacity=".9"><path d="M46 19 L62 6 L58 19 L62 32 Z"/><ellipse cx="26" cy="19" rx="24" ry="13"/><circle cx="12" cy="16" r="2.8" fill="#071F30"/></svg>',
+    lula:  '<svg viewBox="0 0 64 44" fill="#fff" opacity=".9"><ellipse cx="24" cy="18" rx="13" ry="9"/><path d="M34 20 L50 12 M34 22 L52 22 M34 24 L50 32 M32 26 L44 38 M30 26 L34 40" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>',
+    isca:  '<svg viewBox="0 0 24 30" fill="none" stroke="#fff" stroke-width="2.4" opacity=".9"><path d="M12 0 v14 a7 7 0 1 0 10 6"/></svg>',
+    baleia:'<svg viewBox="0 0 64 44" fill="#fff" opacity=".9"><path d="M20 30 Q32 6 56 12 Q50 22 56 32 Q32 38 20 30 Z"/><path d="M20 30 Q12 26 6 30 Q10 34 20 30 Z"/></svg>',
+    sol:   '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" opacity=".9"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>'
+  };
+  $("#tripsGrid").innerHTML = CONFIG.saidas.map(s =>
+    '<div class="trip reveal">'
+    + '<div class="trip-top" style="background:'+s.grad+'">'
+    +   (s.tag ? '<span class="trip-tag">'+s.tag+'</span>' : '')
+    +   '<span class="t-ico">'+(ICO[s.ico]||ICO.peixe)+'</span>'
+    +   '<span class="esp">'+s.especie+'</span><h3>'+s.nome+'</h3>'
+    + '</div>'
+    + '<div class="trip-body">'
+    +   '<div class="trip-meta">'+s.meta.map(m=>'<span>'+m+'</span>').join("")+'</div>'
+    +   '<div class="trip-price"><span class="val">'+s.preco+'</span><small>'+s.precoSub+'</small></div>'
+    +   '<a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(CONFIG.mensagens[s.wa]||CONFIG.mensagens.geral)+'">Reservar no WhatsApp</a>'
+    + '</div></div>'
+  ).join("");
+
+  /* Depoimentos */
+  const star = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>';
+  $("#depGrid").innerHTML = CONFIG.depoimentos.map(d =>
+    '<div class="dep reveal"><div class="stars">'+star.repeat(5)+' <span class="flag">'+d.flag+'</span></div><p>'+d.texto+'</p><b>'+d.autor+'</b><small>'+d.fonte+'</small></div>'
+  ).join("");
+
+  /* FAQ sanfona */
+  $("#faqList").innerHTML = CONFIG.faq.map(f =>
+    '<div class="faq-item reveal"><button type="button">'+f.q+'</button><div class="faq-a"><p>'+f.a.replace(/\[PREENCHER[^\]]*\]/g, m => '<span class="fill-mark">'+m+'</span>')+'</p></div></div>'
+  ).join("");
+  $$(".faq-item button").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+
+  /* Álbum de Troféus — overlay que abre por cima (funciona em qualquer contexto) */
+  const ALBUM = [
+    {n:"Olhudão", d:"@772tyshon · Flórida 🇺🇸", f:"fotos/olhudao.jpg"},
+    {n:"Peixe-pedra", d:"@koa.fishing · jig Xesta", f:"fotos/peixe-pedra.jpg"},
+    {n:"Garoupa", d:"@koa.fishing", f:"fotos/garoupa.jpg"},
+    {n:"Anchova"},{n:"Sororoca"},{n:"Bonito"},{n:"Lula"},{n:"Bicuda"},{n:"Agulhão"},
+    {n:"Robalo"},{n:"Olhete"},{n:"Dourado-do-mar"},{n:"Atum"},{n:"Wahoo"},
+    {n:"Cação"},{n:"Badejo"},{n:"Corvina"}
+  ];
+  const aoGrid = $("#aoGrid");
+  if (aoGrid) {
+    aoGrid.innerHTML = ALBUM.map(e => e.f
+      ? '<figure class="ao-card"><img src="'+e.f+'" alt="'+e.n+'"><div class="ao-body"><b>🥇 '+e.n+'</b><small>'+e.d+'</small></div></figure>'
+      : '<div class="ao-card vaga"><span class="cad">🔒</span><b>'+e.n+'</b><small>vago</small><a target="_blank" rel="noopener" href="'+waLink("Olá! Quero ser o primeiro a fisgar "+e.n+" com a KOA! 🎣")+'">Seja o primeiro →</a></div>'
+    ).join("");
+    const overlay = $("#albumOverlay");
+    const abrir = ev => { if(ev) ev.preventDefault(); overlay.classList.add("open"); document.body.style.overflow="hidden"; };
+    const fechar = () => { overlay.classList.remove("open"); document.body.style.overflow=""; };
+    const btn = $("#openAlbum"); if (btn) btn.addEventListener("click", abrir);
+    $("#aoClose").addEventListener("click", fechar);
+    overlay.addEventListener("click", e => { if (e.target === overlay) fechar(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+  }
+
+  /* Menu mobile + rolagem por JS (funciona até dentro de preview/iframe) */
+  const mm = $("#mobileMenu");
+  $("#burger").addEventListener("click", () => mm.classList.toggle("open"));
+  $$('a[href^="#"]').forEach(a => {
+    const id = a.getAttribute("href");
+    if (!id || id.length < 2) return;
+    a.addEventListener("click", ev => {
+      const alvo = document.querySelector(id);
+      if (!alvo) return;
+      ev.preventDefault(); mm.classList.remove("open");
+      window.scrollTo({ top: alvo.getBoundingClientRect().top + window.scrollY - 78, behavior: reduzMov ? "auto" : "smooth" });
+    });
+  });
+
+  /* Reveal */
+  if (!reduzMov && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+    $$(".reveal").forEach(el => io.observe(el));
+  } else { $$(".reveal").forEach(el => el.classList.add("in")); }
+
+  /* Loader */
+  const loader = $("#loader"), t0 = performance.now();
+  function fecha(){ setTimeout(() => loader.classList.add("done"), reduzMov ? 0 : Math.max(0, 1100 - (performance.now() - t0))); }
+  window.addEventListener("load", fecha); setTimeout(fecha, 2600);
+
+  /* Integrações (só ativam se preenchidas) */
+  if (INTEGRACOES.GA4_ID) { const s=document.createElement("script"); s.async=true; s.src="https://www.googletagmanager.com/gtag/js?id="+INTEGRACOES.GA4_ID; document.head.appendChild(s); window.dataLayer=window.dataLayer||[]; function gtag(){dataLayer.push(arguments);} gtag("js",new Date()); gtag("config",INTEGRACOES.GA4_ID); }
+})();
+</script>
+</body>
+</html>

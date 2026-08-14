@@ -72,6 +72,10 @@ header{position:fixed;top:0;left:0;right:0;z-index:100;background:rgba(11,12,13,
 .menu a:hover{color:var(--coral)}
 .nav .btn{min-height:44px;padding:10px 18px;font-size:.92rem}
 .nav-wa-label{display:none}
+.langsw{display:inline-flex;border:1px solid rgba(255,255,255,.3);border-radius:999px;overflow:hidden}
+.langsw button{background:none;border:0;color:rgba(255,255,255,.7);font:inherit;font-weight:800;font-size:.78rem;padding:7px 10px;cursor:pointer;line-height:1;transition:background .15s,color .15s}
+.langsw button.on{background:#fff;color:var(--deep)}
+.langsw button:not(.on):hover{color:#fff}
 .burger{display:inline-flex;flex-direction:column;gap:5px;background:none;border:0;padding:12px;cursor:pointer}
 .burger span{width:24px;height:2.6px;background:#fff;border-radius:3px}
 .mobile-menu{position:fixed;top:70px;left:0;right:0;background:var(--deep);border-bottom:1px solid rgba(255,255,255,.1);padding:10px 4% 22px;display:none;z-index:99}
@@ -264,26 +268,32 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
       <b>K<span class="o">O</span>A <small style="font-family:var(--f-body);font-weight:700;font-size:.6rem;letter-spacing:.4em;opacity:.75">FISHING</small></b>
     </a>
     <ul class="menu">
-      <li><a href="#saidas">Pescarias &amp; Passeios</a></li>
-      <li><a href="#guia">O Guia</a></li>
-      <li><a href="#album">Álbum de Troféus</a></li>
-      <li><a href="#avaliacoes">Avaliações</a></li>
-      <li><a href="#faq">Dúvidas</a></li>
-      <li><a href="#contato">Contato</a></li>
+      <li><a href="#saidas" data-i18n="nav_saidas">Pescarias &amp; Passeios</a></li>
+      <li><a href="#guia" data-i18n="nav_guia">O Guia</a></li>
+      <li><a href="#album" data-i18n="nav_album">Álbum de Troféus</a></li>
+      <li><a href="#avaliacoes" data-i18n="nav_aval">Avaliações</a></li>
+      <li><a href="#faq" data-i18n="nav_faq">Dúvidas</a></li>
+      <li><a href="#contato" data-i18n="nav_contato">Contato</a></li>
     </ul>
+    <div class="langsw" id="langsw" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" class="on">PT</button>
+      <button type="button" data-lang="en">EN</button>
+      <button type="button" data-lang="es">ES</button>
+    </div>
     <a class="btn btn-wa" data-wa="geral" href="#">
       <svg class="ico-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>
-      <span class="nav-wa-label">Reservar</span>
+      <span class="nav-wa-label" data-i18n="nav_reservar">Reservar</span>
     </a>
     <button class="burger" id="burger" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 <nav class="mobile-menu" id="mobileMenu">
-  <a href="#saidas">Pescarias &amp; Passeios</a>
-  <a href="#guia">O Guia</a>
-  <a href="#avaliacoes">Avaliações</a>
-  <a href="#faq">Dúvidas</a>
-  <a href="#contato">Contato</a>
+  <a href="#saidas" data-i18n="nav_saidas">Pescarias &amp; Passeios</a>
+  <a href="#guia" data-i18n="nav_guia">O Guia</a>
+  <a href="#album" data-i18n="nav_album">Álbum de Troféus</a>
+  <a href="#avaliacoes" data-i18n="nav_aval">Avaliações</a>
+  <a href="#faq" data-i18n="nav_faq">Dúvidas</a>
+  <a href="#contato" data-i18n="nav_contato">Contato</a>
 </nav>
 
 <!-- ===== HERO ===== -->
@@ -311,16 +321,16 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
   <div class="wrap hero-content">
     <span class="hero-badge">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="#34E0A1"/><circle cx="7.5" cy="12" r="3.4" fill="#071F30"/><circle cx="16.5" cy="12" r="3.4" fill="#071F30"/><circle cx="7.5" cy="12" r="1.3" fill="#fff"/><circle cx="16.5" cy="12" r="1.3" fill="#fff"/></svg>
-      Nº 1 do TripAdvisor de Caraguatatuba · 5,0 ★
+      <span data-i18n="hero_badge">Nº 1 do TripAdvisor de Caraguatatuba · 5,0 ★</span>
     </span>
-    <h1>O mar do litoral norte <span class="hl">do jeito que você sonhou</span></h1>
-    <p class="lead">Pesca esportiva embarcada, avistamento de baleias e passeios de lancha em Ilhabela, Caraguatatuba e São Sebastião — com guia experiente e roteiros personalizados.</p>
+    <h1 data-i18n="hero_h1">O mar do litoral norte <span class="hl">do jeito que você sonhou</span></h1>
+    <p class="lead" data-i18n="hero_lead">Pesca esportiva embarcada, avistamento de baleias e passeios de lancha em Ilhabela, Caraguatatuba e São Sebastião — com guia experiente e roteiros personalizados.</p>
     <div class="hero-cta">
       <a class="btn btn-wa" data-wa="geral" href="#">
         <svg class="ico-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>
-        Reservar pelo WhatsApp
+        <span data-i18n="hero_cta1">Reservar pelo WhatsApp</span>
       </a>
-      <a class="btn btn-ghost" href="#saidas">Ver pescarias e passeios</a>
+      <a class="btn btn-ghost" href="#saidas" data-i18n="hero_cta2">Ver pescarias e passeios</a>
     </div>
   </div>
   <div class="waves">
@@ -341,25 +351,25 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
         <svg viewBox="0 0 24 24"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>
       </div>
       <span class="proof-big">5,0</span>
-      <span class="proof-lbl">no TripAdvisor · nota máxima</span>
+      <span class="proof-lbl" data-i18n="proof1">no TripAdvisor · nota máxima</span>
     </div>
     <div class="proof-div"></div>
-    <div class="proof-item"><span class="proof-big">Nº 1</span><span class="proof-lbl">de 13 atividades de Caraguatatuba</span></div>
+    <div class="proof-item"><span class="proof-big">Nº 1</span><span class="proof-lbl" data-i18n="proof2">de 13 atividades de Caraguatatuba</span></div>
     <div class="proof-div"></div>
-    <div class="proof-item"><span class="proof-big">🇧🇷 🇺🇸</span><span class="proof-lbl">turistas do Brasil e do exterior</span></div>
+    <div class="proof-item"><span class="proof-big">🇧🇷 🇺🇸</span><span class="proof-lbl" data-i18n="proof3">turistas do Brasil e do exterior</span></div>
     <div class="proof-div"></div>
-    <div class="proof-item"><span class="proof-big">3 cidades</span><span class="proof-lbl">embarque em Caraguá, Ilhabela e São Seba</span></div>
+    <div class="proof-item"><span class="proof-big">3</span><span class="proof-lbl" data-i18n="proof4">cidades de embarque</span></div>
   </a>
 </div>
 
 <!-- ===== SAÍDAS ===== -->
 <section class="sec" id="saidas">
   <div class="wrap">
-    <span class="kicker reveal">Pescarias &amp; Passeios</span>
-    <h2 class="sec-title reveal">Escolha a sua próxima história de mar</h2>
-    <p class="sec-sub reveal">Roteiros personalizados, do pescador raiz à família com pet. Toque no cartão e reserve direto no WhatsApp.</p>
+    <span class="kicker reveal" data-i18n="s_kicker">Pescarias &amp; Passeios</span>
+    <h2 class="sec-title reveal" data-i18n="s_title">Escolha a sua próxima história de mar</h2>
+    <p class="sec-sub reveal" data-i18n="s_sub">Roteiros personalizados, do pescador raiz à família com pet. Toque no cartão e reserve direto no WhatsApp.</p>
     <div class="trips" id="tripsGrid"></div>
-    <p style="text-align:center;color:var(--cinza);font-size:.85rem;margin-top:18px" class="reveal">Valores por embarcação ou por pessoa conforme o roteiro — confirme condições e datas pelo WhatsApp.</p>
+    <p style="text-align:center;color:var(--cinza);font-size:.85rem;margin-top:18px" class="reveal" data-i18n="s_note">Valores por embarcação ou por pessoa conforme o roteiro — confirme condições e datas pelo WhatsApp.</p>
   </div>
 </section>
 
@@ -367,12 +377,12 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <section id="especies">
   <div class="wrap">
     <div class="esp-row">
-      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><ellipse cx="24" cy="22" rx="14" ry="9" fill="#E7E9EA"/><path d="M36 22 L52 12 M36 22 L54 22 M36 22 L52 32 M36 22 L46 8 M36 22 L46 36" stroke="#E7E9EA" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="20" r="2.5" fill="#071F30"/></svg><b>Lula</b><small>pesca noturna e diurna</small></div>
-      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M50 22 L62 12 L59 22 L62 32 Z" fill="#D3D7D9"/><ellipse cx="28" cy="22" rx="22" ry="10" fill="#D3D7D9"/><circle cx="12" cy="19" r="2.5" fill="#071F30"/></svg><b>Anchova</b><small>a fórmula 1 da costeira</small></div>
-      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M48 22 L62 10 L58 22 L62 34 Z" fill="#C0C5C8"/><ellipse cx="27" cy="22" rx="21" ry="9" fill="#C0C5C8"/><path d="M10 18 Q28 12 44 18" stroke="#8A9296" stroke-width="2.4" fill="none"/><circle cx="11" cy="20" r="2.4" fill="#071F30"/></svg><b>Sororoca</b><small>a estrela do inverno</small></div>
-      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M48 22 L62 8 L59 22 L62 36 Z" fill="#AEB4B7"/><ellipse cx="27" cy="22" rx="21" ry="10" fill="#AEB4B7"/><path d="M14 14 Q24 8 34 14" stroke="#7E868A" stroke-width="3" fill="none"/><circle cx="11" cy="20" r="2.4" fill="#071F30"/></svg><b>Bonito</b><small>briga garantida</small></div>
-      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M46 22 L60 12 L57 22 L60 32 Z" fill="#DFE2E3"/><ellipse cx="26" cy="22" rx="20" ry="11" fill="#DFE2E3"/><circle cx="12" cy="19" r="4" fill="#071F30"/><circle cx="12" cy="19" r="1.6" fill="#fff"/></svg><b>Olhudão</b><small>o troféu do gringo</small></div>
-      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M20 30 Q32 6 56 12 Q50 22 56 32 Q32 38 20 30 Z" fill="#CDD2D4"/><path d="M20 30 Q12 26 6 30 Q10 34 20 30 Z" fill="#CDD2D4"/><circle cx="46" cy="18" r="2.4" fill="#071F30"/></svg><b>Baleia-jubarte</b><small>avistamento jun–ago</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><ellipse cx="24" cy="22" rx="14" ry="9" fill="#E7E9EA"/><path d="M36 22 L52 12 M36 22 L54 22 M36 22 L52 32 M36 22 L46 8 M36 22 L46 36" stroke="#E7E9EA" stroke-width="3" stroke-linecap="round"/><circle cx="18" cy="20" r="2.5" fill="#071F30"/></svg><b data-i18n="esp1_n">Lula</b><small data-i18n="esp1_d">pesca noturna e diurna</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M50 22 L62 12 L59 22 L62 32 Z" fill="#D3D7D9"/><ellipse cx="28" cy="22" rx="22" ry="10" fill="#D3D7D9"/><circle cx="12" cy="19" r="2.5" fill="#071F30"/></svg><b data-i18n="esp2_n">Anchova</b><small data-i18n="esp2_d">a fórmula 1 da costeira</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M48 22 L62 10 L58 22 L62 34 Z" fill="#C0C5C8"/><ellipse cx="27" cy="22" rx="21" ry="9" fill="#C0C5C8"/><path d="M10 18 Q28 12 44 18" stroke="#8A9296" stroke-width="2.4" fill="none"/><circle cx="11" cy="20" r="2.4" fill="#071F30"/></svg><b data-i18n="esp3_n">Sororoca</b><small data-i18n="esp3_d">a estrela do inverno</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M48 22 L62 8 L59 22 L62 36 Z" fill="#AEB4B7"/><ellipse cx="27" cy="22" rx="21" ry="10" fill="#AEB4B7"/><path d="M14 14 Q24 8 34 14" stroke="#7E868A" stroke-width="3" fill="none"/><circle cx="11" cy="20" r="2.4" fill="#071F30"/></svg><b data-i18n="esp4_n">Bonito</b><small data-i18n="esp4_d">briga garantida</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M46 22 L60 12 L57 22 L60 32 Z" fill="#DFE2E3"/><ellipse cx="26" cy="22" rx="20" ry="11" fill="#DFE2E3"/><circle cx="12" cy="19" r="4" fill="#071F30"/><circle cx="12" cy="19" r="1.6" fill="#fff"/></svg><b data-i18n="esp5_n">Olhudão</b><small data-i18n="esp5_d">o troféu do gringo</small></div>
+      <div class="esp-item reveal"><svg viewBox="0 0 64 44"><path d="M20 30 Q32 6 56 12 Q50 22 56 32 Q32 38 20 30 Z" fill="#CDD2D4"/><path d="M20 30 Q12 26 6 30 Q10 34 20 30 Z" fill="#CDD2D4"/><circle cx="46" cy="18" r="2.4" fill="#071F30"/></svg><b data-i18n="esp6_n">Baleia-jubarte</b><small data-i18n="esp6_d">avistamento jun–ago</small></div>
     </div>
   </div>
 </section>
@@ -381,21 +391,21 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <section class="sec" id="guia">
   <div class="wrap guia-grid">
     <div class="guia-art reveal">
-      <span class="g-badge">SEU GUIA</span>
-      <h3>Guia Vitor</h3>
-      <p>"O guia Vitor é muito simpático e ainda fez uma parada de cortesia na paradisíaca Praia do Eustáquio" — avaliação real no TripAdvisor.</p>
+      <span class="g-badge" data-i18n="g_badge">SEU GUIA</span>
+      <h3 data-i18n="g_nome">Guia Vitor</h3>
+      <p data-i18n="g_quote">"O guia Vitor é muito simpático e ainda fez uma parada de cortesia na paradisíaca Praia do Eustáquio" — avaliação real no TripAdvisor.</p>
     </div>
     <div class="reveal">
-      <span class="kicker">Quem te leva pro mar</span>
-      <h2 class="sec-title">Pescaria com quem conhece cada pedra da costeira</h2>
+      <span class="kicker" data-i18n="g_kicker">Quem te leva pro mar</span>
+      <h2 class="sec-title" data-i18n="g_title">Pescaria com quem conhece cada pedra da costeira</h2>
       <ul class="guia-pontos">
-        <li>Nº 1 do TripAdvisor de Caraguatatuba, com nota máxima em todas as avaliações</li>
-        <li>Testador de campo da Xesta Brasil (jigs japoneses) — pesca com artificiais de verdade</li>
-        <li>Já guiou turistas internacionais — tem avaliação em inglês elogiando a pescaria de lula</li>
-        <li>Lancha limpa e organizada, "nota 1000 para toda a equipe", segundo os clientes</li>
-        <li>Paradas de cortesia em praias selvagens como Eustáquio e Bonete</li>
+        <li data-i18n="g_p1">Nº 1 do TripAdvisor de Caraguatatuba, com nota máxima em todas as avaliações</li>
+        <li data-i18n="g_p2">Testador de campo da Xesta Brasil (jigs japoneses) — pesca com artificiais de verdade</li>
+        <li data-i18n="g_p3">Já guiou turistas internacionais — tem avaliação em inglês elogiando a pescaria de lula</li>
+        <li data-i18n="g_p4">Lancha limpa e organizada, "nota 1000 para toda a equipe", segundo os clientes</li>
+        <li data-i18n="g_p5">Paradas de cortesia em praias selvagens como Eustáquio e Bonete</li>
       </ul>
-      <a class="btn btn-wa" data-wa="guia" href="#"><svg class="ico-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>Falar com o Vitor</a>
+      <a class="btn btn-wa" data-wa="guia" href="#"><svg class="ico-wa" viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg><span data-i18n="g_cta">Falar com o Vitor</span></a>
     </div>
   </div>
 </section>
@@ -403,14 +413,14 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <!-- ===== INCLUSO ===== -->
 <section class="sec" id="incluso">
   <div class="wrap">
-    <span class="kicker reveal">Sem letra miúda</span>
-    <h2 class="sec-title reveal">O que vai junto na sua saída</h2>
-    <p class="sec-sub reveal">Transparência antes de embarcar — confirme os detalhes do seu roteiro pelo WhatsApp.</p>
+    <span class="kicker reveal" data-i18n="inc_kicker">Sem letra miúda</span>
+    <h2 class="sec-title reveal" data-i18n="inc_title">O que vai junto na sua saída</h2>
+    <p class="sec-sub reveal" data-i18n="inc_sub">Transparência antes de embarcar — confirme os detalhes do seu roteiro pelo WhatsApp.</p>
     <div class="inc-grid">
-      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 19c0-6 2-11 6-11s6 5 6 11M12 8V4M9 4h6"/></svg><div><b>Lancha equipada e organizada</b><p>"Extremamente limpa e organizada" — palavra de cliente. <span class="fill-mark">[Modelo e capacidade: confirmar com a KOA]</span></p></div></div>
-      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b>Roteiro personalizado</b><p>Saídas montadas para o seu grupo — pescaria raiz, família ou misto com parada em praia.</p></div></div>
-      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg><div><b>Equipamentos de pesca</b><p><span class="fill-mark">[O que está incluso — varas, iscas, gelo: confirmar com a KOA]</span></p></div></div>
-      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><div><b>Pagamento facilitado</b><p>Passeios com pagamento no cartão de crédito. Condições da pescaria direto com o guia.</p></div></div>
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M4 19h16M6 19c0-6 2-11 6-11s6 5 6 11M12 8V4M9 4h6"/></svg><div><b data-i18n="inc1_t">Lancha equipada e organizada</b><p data-i18n="inc1_d">"Extremamente limpa e organizada" — palavra de cliente. Lancha com motor Yamaha.</p></div></div>
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><div><b data-i18n="inc2_t">Roteiro personalizado</b><p data-i18n="inc2_d">Saídas montadas para o seu grupo — pescaria raiz, família ou misto com parada em praia.</p></div></div>
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 3v18M5 10l7-7 7 7"/></svg><div><b data-i18n="inc3_t">Equipamentos de pesca</b><p data-i18n="inc3_d">Varas, iscas e apoio a bordo — do primeiro arremesso à foto com o peixe.</p></div></div>
+      <div class="inc reveal"><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M20 6 9 17l-5-5"/></svg><div><b data-i18n="inc4_t">Pagamento facilitado</b><p data-i18n="inc4_d">Passeios com pagamento no cartão de crédito. Condições da pescaria direto com o guia.</p></div></div>
     </div>
   </div>
 </section>
@@ -418,14 +428,14 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <!-- ===== ÁLBUM DE TROFÉUS (teaser) ===== -->
 <section class="sec" id="album" style="background:var(--deep);color:#fff">
   <div class="wrap">
-    <span class="kicker reveal" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#E8EAEB">Exclusivo KOA</span>
-    <h2 class="sec-title reveal">Álbum de Troféus: seja o primeiro a fisgar</h2>
-    <p class="sec-sub reveal" style="color:rgba(255,255,255,.75)">Cada espécie do litoral tem <b style="color:#fff">um único dono para sempre</b>: quem fisgar primeiro com a KOA. Três já têm dono — <b style="color:#fff">14 continuam vagas</b>.</p>
+    <span class="kicker reveal" style="background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.3);color:#E8EAEB" data-i18n="al_kicker">Exclusivo KOA</span>
+    <h2 class="sec-title reveal" data-i18n="al_title">Álbum de Troféus: seja o primeiro a fisgar</h2>
+    <p class="sec-sub reveal" style="color:rgba(255,255,255,.75)" data-i18n="al_sub">Cada espécie do litoral tem <b style="color:#fff">um único dono para sempre</b>: quem fisgar primeiro com a KOA. Três já têm dono — <b style="color:#fff">14 continuam vagas</b>.</p>
     <div class="album-teaser reveal">
       <figure class="tcard"><img src="fotos/olhudao.jpg" alt="Olhudão — capturado por @772tyshon" onerror="this.closest('figure').style.display='none'"><figcaption><b>Olhudão</b><small>🥇 @772tyshon · Flórida 🇺🇸</small></figcaption></figure>
       <figure class="tcard"><img src="fotos/peixe-pedra.jpg" alt="Peixe-pedra — registro da KOA" onerror="this.closest('figure').style.display='none'"><figcaption><b>Peixe-pedra</b><small>🥇 @koa.fishing · jig Xesta</small></figcaption></figure>
       <figure class="tcard"><img src="fotos/garoupa.jpg" alt="Garoupa — registro da KOA" onerror="this.closest('figure').style.display='none'"><figcaption><b>Garoupa</b><small>🥇 @koa.fishing</small></figcaption></figure>
-      <a class="tcard tcard-locked" id="openAlbum" href="mural-recordes-demo.html"><span class="tlock">🔒</span><b>+14 espécies vagas</b><small>anchova, sororoca, lula, atum, wahoo…</small><span class="tgo">Ver o álbum completo →</span></a>
+      <a class="tcard tcard-locked" id="openAlbum" href="mural-recordes-demo.html"><span class="tlock">🔒</span><b>+14 espécies vagas</b><small>anchova, sororoca, lula, atum, wahoo…</small><span class="tgo" data-i18n="al_ver">Ver o álbum completo →</span></a>
     </div>
   </div>
 </section>
@@ -464,12 +474,12 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <!-- ===== AVALIAÇÕES ===== -->
 <section class="sec" id="avaliacoes">
   <div class="wrap">
-    <span class="kicker reveal">Avaliações reais</span>
-    <h2 class="sec-title reveal">Quem já pescou com a KOA</h2>
-    <p class="sec-sub reveal">Todas públicas e verificáveis no TripAdvisor — incluindo turista internacional.</p>
+    <span class="kicker reveal" data-i18n="av_kicker">Avaliações reais</span>
+    <h2 class="sec-title reveal" data-i18n="av_title">Quem já pescou com a KOA</h2>
+    <p class="sec-sub reveal" data-i18n="av_sub">Todas públicas e verificáveis no TripAdvisor — incluindo turista internacional.</p>
     <div class="dep-grid" id="depGrid"></div>
     <div style="text-align:center" class="reveal">
-      <a class="btn btn-line" id="tripLink2" href="#" target="_blank" rel="noopener">Ver no TripAdvisor</a>
+      <a class="btn btn-line" id="tripLink2" href="#" target="_blank" rel="noopener" data-i18n="av_ver">Ver no TripAdvisor</a>
     </div>
   </div>
 </section>
@@ -477,8 +487,8 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <!-- ===== FAQ ===== -->
 <section class="sec" id="faq">
   <div class="wrap">
-    <span class="kicker reveal">Dúvidas frequentes</span>
-    <h2 class="sec-title reveal">Antes de embarcar</h2>
+    <span class="kicker reveal" data-i18n="faq_kicker">Dúvidas frequentes</span>
+    <h2 class="sec-title reveal" data-i18n="faq_title">Antes de embarcar</h2>
     <div id="faqList" style="margin-top:20px"></div>
   </div>
 </section>
@@ -486,23 +496,23 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <!-- ===== CONTATO ===== -->
 <section class="sec" id="contato">
   <div class="wrap">
-    <span class="kicker reveal">Contato</span>
-    <h2 class="sec-title reveal">Bora pro mar?</h2>
+    <span class="kicker reveal" data-i18n="c_kicker">Contato</span>
+    <h2 class="sec-title reveal" data-i18n="c_title">Bora pro mar?</h2>
     <div class="contato-grid" style="margin-top:26px">
       <div class="info-card reveal">
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>Ponto de saída</h3>
-        <p>Rio Juqueriquerê (região do Porto Novo), Caraguatatuba – SP</p>
-        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a7 7 0 0 1 14 0v4M7 21h10a2 2 0 0 0 2-2v-8H5v8a2 2 0 0 0 2 2z"/></svg>Embarques</h3>
-        <p>Caraguatatuba · Ilhabela · São Sebastião (combine o melhor ponto pelo WhatsApp)</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span data-i18n="c_saida">Ponto de saída</span></h3>
+        <p>Rio Juqueriquerê (Porto Novo), Caraguatatuba – SP</p>
+        <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 11h18M5 11V7a7 7 0 0 1 14 0v4M7 21h10a2 2 0 0 0 2-2v-8H5v8a2 2 0 0 0 2 2z"/></svg><span data-i18n="c_emb">Embarques</span></h3>
+        <p data-i18n="c_emb_d">Caraguatatuba · Ilhabela · São Sebastião (combine o melhor ponto pelo WhatsApp)</p>
         <h3><svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg>Instagram</h3>
-        <p><a id="igFish" href="#" target="_blank" rel="noopener" style="font-weight:800;color:var(--mar)">@koa.fishing</a> (pescarias) · <a id="igTours" href="#" target="_blank" rel="noopener" style="font-weight:800;color:var(--mar)">@koa.tours.ilhabela</a> (passeios e baleias)</p>
+        <p><a id="igFish" href="#" target="_blank" rel="noopener" style="font-weight:800;color:var(--mar)">@koa.fishing</a> · <a id="igTours" href="#" target="_blank" rel="noopener" style="font-weight:800;color:var(--mar)">@koa.tours.ilhabela</a></p>
       </div>
       <div class="cta-final reveal">
-        <h3>Sua história de mar começa aqui</h3>
-        <p>Chama no WhatsApp, conta o que você quer viver — pescaria, baleias ou um dia de praia de lancha — e a KOA monta o roteiro.</p>
+        <h3 data-i18n="c_cta_t">Sua história de mar começa aqui</h3>
+        <p data-i18n="c_cta_d">Chama no WhatsApp, conta o que você quer viver — pescaria, baleias ou um dia de praia de lancha — e a KOA monta o roteiro.</p>
         <div class="contato-botoes">
-          <a class="btn btn-branco" data-wa="final" href="#"><svg class="ico-wa" viewBox="0 0 24 24" fill="#071F30"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg>Chamar no WhatsApp</a>
-          <a class="btn btn-ghost" id="tripLink3" href="#" target="_blank" rel="noopener">Nossas avaliações no TripAdvisor</a>
+          <a class="btn btn-branco" data-wa="final" href="#"><svg class="ico-wa" viewBox="0 0 24 24" fill="#071F30"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm5.5 14.1c-.2.7-1.3 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.2-5-4.4-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.4.8-.4h.6c.2 0 .4 0 .6.5s.8 1.9.8 2c.1.1.1.3 0 .5l-.7 1c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1.1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.3.7-.2.3.1 1.8.9 2.1 1 .3.2.5.2.6.4.1.1.1.7-.1 1.3Z"/></svg><span data-i18n="c_wa">Chamar no WhatsApp</span></a>
+          <a class="btn btn-ghost" id="tripLink3" href="#" target="_blank" rel="noopener" data-i18n="c_aval">Nossas avaliações no TripAdvisor</a>
         </div>
       </div>
     </div>
@@ -512,19 +522,19 @@ footer{background:var(--deep);color:rgba(255,255,255,.7);padding:34px 0;font-siz
 <footer>
   <div class="wrap foot">
     <b>K<span class="o">O</span>A</b>
-    <span>Pesca e Passeios · Ilhabela · Caraguatatuba · São Sebastião</span>
-    <span>Saídas do Rio Juqueriquerê, Caraguatatuba – SP</span>
-    <span>© <span id="ano"></span> KOA Pesca e Passeios. Todos os direitos reservados.</span>
+    <span data-i18n="ft_1">Pesca e Passeios · Ilhabela · Caraguatatuba · São Sebastião</span>
+    <span data-i18n="ft_2">Saídas do Rio Juqueriquerê, Caraguatatuba – SP</span>
+    <span>© <span id="ano"></span> KOA Pesca e Passeios. <span data-i18n="ft_3">Todos os direitos reservados.</span></span>
   </div>
 </footer>
 
 <!-- ===== OVERLAY: Álbum de Troféus completo ===== -->
 <div id="albumOverlay" role="dialog" aria-label="Álbum de Troféus completo">
   <div class="ao-top">
-    <h2>🏆 Álbum de Troféus — KOA</h2>
+    <h2 data-i18n="ao_title">🏆 Álbum de Troféus — KOA</h2>
     <button class="ao-close" id="aoClose" aria-label="Fechar">✕</button>
   </div>
-  <p class="ao-sub">Cada espécie tem <b style="color:#fff">um único dono</b>: quem foi o primeiro a fisgar com a KOA. <b style="color:#fff">3 conquistadas · 14 vagas.</b> Fisgou uma vaga? Ela leva o seu nome — para sempre. 🎣</p>
+  <p class="ao-sub" data-i18n="ao_sub">Cada espécie tem <b style="color:#fff">um único dono</b>: quem foi o primeiro a fisgar com a KOA. <b style="color:#fff">3 conquistadas · 14 vagas.</b> Fisgou uma vaga? Ela leva o seu nome — para sempre. 🎣</p>
   <div class="ao-grid" id="aoGrid"></div>
 </div>
 
@@ -597,17 +607,152 @@ const CONFIG = {
 
 const INTEGRACOES = { GA4_ID:"", PIXEL_ID:"", FORMSPREE:"", PLANILHA_URL:"", AGENDA_URL:"" };
 
+/* ==================================================================
+   I18N — PT (padrão, já no HTML) / EN / ES.
+   't' = textos de elementos [data-i18n]. 'saidas'/'dep'/'faq'/'msg' =
+   sobrescrevem os textos dos blocos dinâmicos (a estrutura fica no CONFIG).
+   ================================================================== */
+const I18N = {
+  en: {
+    t: {
+      nav_saidas:"Trips", nav_guia:"The Guide", nav_album:"Trophy Album", nav_aval:"Reviews", nav_faq:"FAQ", nav_contato:"Contact", nav_reservar:"Book",
+      hero_badge:"#1 on TripAdvisor in Caraguatatuba · 5.0 ★",
+      hero_h1:"The sea of the north coast <span class=\"hl\">just like you dreamed it</span>",
+      hero_lead:"Sport fishing charters, whale watching and boat tours in Ilhabela, Caraguatatuba and São Sebastião — with an expert guide and tailor-made routes.",
+      hero_cta1:"Book on WhatsApp", hero_cta2:"See trips & tours",
+      proof1:"on TripAdvisor · top rating", proof2:"of 13 activities in Caraguatatuba", proof3:"guests from Brazil and abroad", proof4:"departure cities",
+      s_kicker:"Fishing & Tours", s_title:"Pick your next story at sea", s_sub:"Tailor-made routes, from the die-hard angler to the family with a pet. Tap a card and book straight on WhatsApp.",
+      s_note:"Prices per boat or per person depending on the route — confirm conditions and dates on WhatsApp.",
+      esp1_n:"Squid", esp1_d:"night and day fishing", esp2_n:"Bluefish", esp2_d:"the F1 of the coastline", esp3_n:"Spanish mackerel", esp3_d:"the winter star", esp4_n:"Bonito", esp4_d:"guaranteed fight", esp5_n:"Bigeye trevally", esp5_d:"the trophy catch", esp6_n:"Humpback whale", esp6_d:"watching Jun–Aug",
+      g_badge:"YOUR GUIDE", g_nome:"Guide Vitor", g_quote:"\"Guide Vitor is super friendly and even made a courtesy stop at the paradise Eustáquio Beach\" — real TripAdvisor review.",
+      g_kicker:"Who takes you out", g_title:"Fish with someone who knows every rock of the coastline",
+      g_p1:"#1 on TripAdvisor in Caraguatatuba, top rating across all reviews",
+      g_p2:"Field tester for Xesta Brasil (Japanese jigs) — real artificial-lure fishing",
+      g_p3:"Has guided international guests — with an English review praising the squid trip",
+      g_p4:"Clean, organized boat, \"10/10 to the whole crew\", say the clients",
+      g_p5:"Courtesy stops at wild beaches like Eustáquio and Bonete",
+      g_cta:"Message the guide",
+      inc_kicker:"No fine print", inc_title:"What comes with your trip", inc_sub:"Transparency before you board — confirm your route details on WhatsApp.",
+      inc1_t:"Equipped, organized boat", inc1_d:"\"Extremely clean and organized\" — a client's words. Boat with a Yamaha engine.",
+      inc2_t:"Tailor-made route", inc2_d:"Trips built for your group — hardcore fishing, family, or mixed with a beach stop.",
+      inc3_t:"Fishing gear", inc3_d:"Rods, lures and onboard support — from the first cast to the photo with the fish.",
+      inc4_t:"Easy payment", inc4_d:"Tours accept credit card. Fishing terms directly with the guide.",
+      al_kicker:"Exclusive KOA", al_title:"Trophy Album: be the first to catch it",
+      al_sub:"Every coastal species has <b style=\"color:#fff\">one owner forever</b>: whoever catches it first with KOA. Three are taken — <b style=\"color:#fff\">14 still open</b>.",
+      al_ver:"See the full album →", ao_title:"🏆 Trophy Album — KOA",
+      ao_sub:"Every species has <b style=\"color:#fff\">a single owner</b>: the first to catch it with KOA. <b style=\"color:#fff\">3 taken · 14 open.</b> Caught an open one? It carries your name — forever. 🎣",
+      av_kicker:"Real reviews", av_title:"Who's already fished with KOA", av_sub:"All public and verifiable on TripAdvisor — including an international guest.", av_ver:"See on TripAdvisor",
+      faq_kicker:"FAQ", faq_title:"Before you board",
+      c_kicker:"Contact", c_title:"Ready to hit the water?", c_saida:"Departure point", c_emb:"Boarding", c_emb_d:"Caraguatatuba · Ilhabela · São Sebastião (arrange the best spot on WhatsApp)",
+      c_cta_t:"Your story at sea starts here", c_cta_d:"Message us on WhatsApp, tell us what you want to live, and KOA builds the route.",
+      c_wa:"Message on WhatsApp", c_aval:"Our reviews on TripAdvisor",
+      ft_1:"Fishing & Tours · Ilhabela · Caraguatatuba · São Sebastião", ft_2:"Departures from Juqueriquerê River, Caraguatatuba – SP", ft_3:"All rights reserved."
+    },
+    saidas:[
+      {nome:"Platina Coastline", especie:"Bluefish · Amberjack · Bonito", tag:"MOST BOOKED", meta:["Private boat","From Caraguá"], precoSub:"private boat · listed on PescaConnect"},
+      {nome:"Squid Fishing", especie:"Squid · night or morning", tag:"", meta:["In season","Own lures"], precoSub:"price & dates on WhatsApp"},
+      {nome:"Winter Mackerel", especie:"Spanish mackerel · Jun–Aug", tag:"IN SEASON", meta:["Coastline","Winter"], precoSub:"price & dates on WhatsApp"},
+      {nome:"Jigging & Lures", especie:"Trevally · Bonito · Jack", tag:"", meta:["Light jigging","Xesta partner"], precoSub:"price & dates on WhatsApp"},
+      {nome:"Humpback Whales", especie:"Watching · dolphins · penguins", tag:"JUN–AUG", meta:["9am–3pm","Beach stop","Pet friendly 🐾"], precoSub:"from, per person · card accepted"},
+      {nome:"Boat Tour", especie:"Wild beaches · snorkel · family", tag:"PET FRIENDLY", meta:["Tailor-made route","3 boarding points"], precoSub:"price per route on WhatsApp"}
+    ],
+    precoConsultar:"Ask",
+    dep:[
+      {texto:"“One of the best fishing trips I've ever had in Ilhabela, tons of fish and tons of fun. Guide Vitor is very friendly and even made a courtesy stop at the paradise Eustáquio Beach.”", fonte:"TripAdvisor · Oct 2024"},
+      {texto:"“An excellent guide for fishing and tours, polite and helpful. Extremely clean and organized boat, 10/10 to the whole crew.”", fonte:"TripAdvisor · Jul 2024"},
+      {texto:"“Great experience fishing with Victor. Got there in the morning and fished for squid and around all the islands... would go back if I was in Brazil again.”", fonte:"TripAdvisor · Feb 2026"}
+    ],
+    faq:[
+      {q:"Where do the trips depart from?", a:"The base is the Juqueriquerê River (Porto Novo), in Caraguatatuba — but you can arrange boarding in Ilhabela or São Sebastião on WhatsApp."},
+      {q:"I've never fished. Can I still go?", a:"Yes! Routes are personalized and the guide handles everything — from the first casts to the photo with the fish. Mixed groups can split fishing with a beach stop."},
+      {q:"Can I bring my pet?", a:"On tours, yes — KOA is pet friendly 🐾. For fishing trips, arrange it first on WhatsApp."},
+      {q:"What should I bring?", a:"Sunscreen, a cap, sunglasses and light clothing are the basics."},
+      {q:"What if the weather turns?", a:"Safety always comes first — trips are rescheduled when needed."},
+      {q:"How do I pay?", a:"Tours accept credit card. Fishing terms and the booking deposit directly with the guide on WhatsApp."}
+    ],
+    msg:{ geral:"Hi! I saw the KOA website and I'd like to plan a trip. 🎣", costeira:"Hi! I'd like dates for the Platina Coastline fishing trip (private boat).", lula:"Hi! I'd like info on squid fishing — dates and prices.", sororoca:"Hi! I'd like info on the mackerel trip — dates and prices.", jigging:"Hi! I'd like a jigging/artificial-lure trip — dates and prices.", baleias:"Hi! I'd like to book the whale-watching tour. 🐋", passeio:"Hi! I'd like a boat tour — could you send routes and prices?", guia:"Hi Vitor! I saw the KOA site and I'd like to plan a trip with you. 🎣", final:"Hi! I saw the KOA website and I'd like to plan a trip. 🎣" }
+  },
+  es: {
+    t: {
+      nav_saidas:"Salidas", nav_guia:"El Guía", nav_album:"Álbum de Trofeos", nav_aval:"Reseñas", nav_faq:"Dudas", nav_contato:"Contacto", nav_reservar:"Reservar",
+      hero_badge:"N.º 1 en TripAdvisor de Caraguatatuba · 5,0 ★",
+      hero_h1:"El mar del litoral norte <span class=\"hl\">como lo soñaste</span>",
+      hero_lead:"Pesca deportiva embarcada, avistamiento de ballenas y paseos en lancha en Ilhabela, Caraguatatuba y São Sebastião — con guía experto y rutas personalizadas.",
+      hero_cta1:"Reservar por WhatsApp", hero_cta2:"Ver salidas y paseos",
+      proof1:"en TripAdvisor · nota máxima", proof2:"de 13 actividades de Caraguatatuba", proof3:"turistas de Brasil y del exterior", proof4:"ciudades de embarque",
+      s_kicker:"Pesca y Paseos", s_title:"Elige tu próxima historia de mar", s_sub:"Rutas personalizadas, del pescador de raíz a la familia con mascota. Toca la tarjeta y reserva directo por WhatsApp.",
+      s_note:"Precios por embarcación o por persona según la ruta — confirma condiciones y fechas por WhatsApp.",
+      esp1_n:"Calamar", esp1_d:"pesca nocturna y diurna", esp2_n:"Anchoa de banco", esp2_d:"la F1 de la costa", esp3_n:"Sierra", esp3_d:"la estrella del invierno", esp4_n:"Bonito", esp4_d:"pelea garantizada", esp5_n:"Jurel ojón", esp5_d:"el trofeo", esp6_n:"Ballena jorobada", esp6_d:"avistamiento jun–ago",
+      g_badge:"TU GUÍA", g_nome:"Guía Vitor", g_quote:"\"El guía Vitor es muy simpático e incluso hizo una parada de cortesía en la paradisíaca Playa Eustáquio\" — reseña real en TripAdvisor.",
+      g_kicker:"Quién te lleva al mar", g_title:"Pesca con quien conoce cada piedra de la costa",
+      g_p1:"N.º 1 en TripAdvisor de Caraguatatuba, nota máxima en todas las reseñas",
+      g_p2:"Probador de campo de Xesta Brasil (jigs japoneses) — pesca con señuelos de verdad",
+      g_p3:"Ya guió a turistas internacionales — con una reseña en inglés elogiando la pesca de calamar",
+      g_p4:"Lancha limpia y organizada, \"10 para todo el equipo\", según los clientes",
+      g_p5:"Paradas de cortesía en playas salvajes como Eustáquio y Bonete",
+      g_cta:"Hablar con el guía",
+      inc_kicker:"Sin letra chica", inc_title:"Qué va incluido en tu salida", inc_sub:"Transparencia antes de embarcar — confirma los detalles de tu ruta por WhatsApp.",
+      inc1_t:"Lancha equipada y organizada", inc1_d:"\"Extremadamente limpia y organizada\" — palabra de cliente. Lancha con motor Yamaha.",
+      inc2_t:"Ruta personalizada", inc2_d:"Salidas armadas para tu grupo — pesca de raíz, familia o mixta con parada en playa.",
+      inc3_t:"Equipos de pesca", inc3_d:"Cañas, señuelos y apoyo a bordo — del primer lance a la foto con el pez.",
+      inc4_t:"Pago facilitado", inc4_d:"Los paseos aceptan tarjeta de crédito. Condiciones de pesca directo con el guía.",
+      al_kicker:"Exclusivo KOA", al_title:"Álbum de Trofeos: sé el primero en pescarlo",
+      al_sub:"Cada especie del litoral tiene <b style=\"color:#fff\">un único dueño para siempre</b>: quien la pesque primero con KOA. Tres ya tienen dueño — <b style=\"color:#fff\">14 siguen libres</b>.",
+      al_ver:"Ver el álbum completo →", ao_title:"🏆 Álbum de Trofeos — KOA",
+      ao_sub:"Cada especie tiene <b style=\"color:#fff\">un único dueño</b>: el primero en pescarla con KOA. <b style=\"color:#fff\">3 logradas · 14 libres.</b> ¿Pescaste una libre? Lleva tu nombre — para siempre. 🎣",
+      av_kicker:"Reseñas reales", av_title:"Quién ya pescó con KOA", av_sub:"Todas públicas y verificables en TripAdvisor — incluido un turista internacional.", av_ver:"Ver en TripAdvisor",
+      faq_kicker:"Preguntas frecuentes", faq_title:"Antes de embarcar",
+      c_kicker:"Contacto", c_title:"¿Vamos al mar?", c_saida:"Punto de salida", c_emb:"Embarques", c_emb_d:"Caraguatatuba · Ilhabela · São Sebastião (coordina el mejor punto por WhatsApp)",
+      c_cta_t:"Tu historia de mar empieza aquí", c_cta_d:"Escríbenos por WhatsApp, cuéntanos qué quieres vivir, y KOA arma la ruta.",
+      c_wa:"Escribir por WhatsApp", c_aval:"Nuestras reseñas en TripAdvisor",
+      ft_1:"Pesca y Paseos · Ilhabela · Caraguatatuba · São Sebastião", ft_2:"Salidas del Río Juqueriquerê, Caraguatatuba – SP", ft_3:"Todos los derechos reservados."
+    },
+    saidas:[
+      {nome:"Costera Platina", especie:"Anchoa · Medregal · Bonito", tag:"LA MÁS PEDIDA", meta:["Barco privado","Salida Caraguá"], precoSub:"barco privado · anunciado en PescaConnect"},
+      {nome:"Pesca de Calamar", especie:"Calamar · noche o mañana", tag:"", meta:["Temporada","Señuelos propios"], precoSub:"precio y fechas por WhatsApp"},
+      {nome:"Sierra de Invierno", especie:"Sierra · temporada jun–ago", tag:"TEMPORADA", meta:["Costa","Invierno"], precoSub:"precio y fechas por WhatsApp"},
+      {nome:"Jigging y Señuelos", especie:"Jurel · Bonito · Xaréu", tag:"", meta:["Light jigging","Socio Xesta"], precoSub:"precio y fechas por WhatsApp"},
+      {nome:"Ballenas Jorobadas", especie:"Avistamiento · delfines · pingüinos", tag:"JUN–AGO", meta:["9h a 15h","Parada en playa","Pet friendly 🐾"], precoSub:"desde, por persona · tarjeta aceptada"},
+      {nome:"Paseo en Lancha", especie:"Playas salvajes · snorkel · familia", tag:"PET FRIENDLY", meta:["Ruta personalizada","3 puntos de embarque"], precoSub:"precio por ruta por WhatsApp"}
+    ],
+    precoConsultar:"Consultar",
+    dep:[
+      {texto:"“Una de las mejores pescas que he hecho en Ilhabela, mucho pez y mucha diversión. El guía Vitor es muy simpático e incluso hizo una parada de cortesía en la paradisíaca Playa Eustáquio.”", fonte:"TripAdvisor · oct 2024"},
+      {texto:"“Un excelente guía para pesca y paseos, educado y servicial. Lancha extremadamente limpia y organizada, 10 para todo el equipo.”", fonte:"TripAdvisor · jul 2024"},
+      {texto:"“Gran experiencia pescando con Victor. Llegamos por la mañana y pescamos calamar y por todas las islas... volvería si estuviera de nuevo en Brasil.”", fonte:"TripAdvisor · feb 2026"}
+    ],
+    faq:[
+      {q:"¿De dónde salen las pescas y paseos?", a:"La base es el Río Juqueriquerê (Porto Novo), en Caraguatatuba — pero se puede coordinar embarque en Ilhabela o São Sebastião por WhatsApp."},
+      {q:"Nunca pesqué. ¿Puedo ir igual?", a:"¡Sí! Las rutas son personalizadas y el guía acompaña todo — de los primeros lances a la foto con el pez. Grupos mixtos pueden dividir pesca con parada en playa."},
+      {q:"¿Puedo llevar mi mascota?", a:"En los paseos, sí — KOA es pet friendly 🐾. Para pescas, coordina antes por WhatsApp."},
+      {q:"¿Qué debo llevar?", a:"Protector solar, gorra, gafas de sol y ropa liviana son lo básico."},
+      {q:"¿Y si el tiempo cambia?", a:"La seguridad siempre va primero — las salidas se reprograman cuando hace falta."},
+      {q:"¿Cómo pago?", a:"Los paseos aceptan tarjeta de crédito. Condiciones de pesca y seña de reserva directo con el guía por WhatsApp."}
+    ],
+    msg:{ geral:"¡Hola! Vi el sitio de KOA y quiero armar una salida. 🎣", costeira:"¡Hola! Quiero fechas de la pesca Costera Platina (barco privado).", lula:"¡Hola! Quiero info sobre la pesca de calamar — fechas y precios.", sororoca:"¡Hola! Quiero info sobre la pesca de sierra — fechas y precios.", jigging:"¡Hola! Quiero una salida de jigging/señuelos — fechas y precios.", baleias:"¡Hola! Quiero reservar el avistamiento de ballenas. 🐋", passeio:"¡Hola! Quiero un paseo en lancha — ¿me pasas rutas y precios?", guia:"¡Hola Vitor! Vi el sitio de KOA y quiero armar una salida contigo. 🎣", final:"¡Hola! Vi el sitio de KOA y quiero armar una salida. 🎣" }
+  }
+};
+let LANG = "pt";
+
 /* ============================ MOTOR ============================ */
 (function(){
   const $ = s => document.querySelector(s), $$ = s => document.querySelectorAll(s);
   const reduzMov = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const waLink = m => "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(m);
 
-  $$("[data-wa]").forEach(a => { a.href = waLink(CONFIG.mensagens[a.dataset.wa] || CONFIG.mensagens.geral); a.target="_blank"; a.rel="noopener"; });
+  const LABELS = {
+    pt:{reservar:"Reservar no WhatsApp", vago:"vago", primeiro:"Seja o primeiro →", consultar:"Consultar", fisgar:n=>"Olá! Quero ser o primeiro a fisgar "+n+" com a KOA! 🎣"},
+    en:{reservar:"Book on WhatsApp", vago:"open", primeiro:"Be the first →", consultar:"Ask", fisgar:n=>"Hi! I want to be the first to catch "+n+" with KOA! 🎣"},
+    es:{reservar:"Reservar por WhatsApp", vago:"libre", primeiro:"Sé el primero →", consultar:"Consultar", fisgar:n=>"¡Hola! Quiero ser el primero en pescar "+n+" con KOA! 🎣"}
+  };
+  const OV = () => (LANG !== "pt" && I18N[LANG]) ? I18N[LANG] : null;
+  const msgs = () => { const o = OV(); return o && o.msg ? o.msg : CONFIG.mensagens; };
+
   ["tripLink","tripLink2","tripLink3"].forEach(id => { const el = document.getElementById(id); if (el) el.href = CONFIG.tripadvisorUrl; });
   $("#igFish").href  = "https://instagram.com/" + CONFIG.igFish;
   $("#igTours").href = "https://instagram.com/" + CONFIG.igTours;
   $("#ano").textContent = new Date().getFullYear();
+  $$("[data-i18n]").forEach(el => el.dataset.pt = el.innerHTML);   // guarda o PT original
 
   /* Hero: vídeo real (se houver) */
   if (CONFIG.heroVideoUrl) {
@@ -626,31 +771,41 @@ const INTEGRACOES = { GA4_ID:"", PIXEL_ID:"", FORMSPREE:"", PLANILHA_URL:"", AGE
     baleia:'<svg viewBox="0 0 64 44" fill="#fff" opacity=".9"><path d="M20 30 Q32 6 56 12 Q50 22 56 32 Q32 38 20 30 Z"/><path d="M20 30 Q12 26 6 30 Q10 34 20 30 Z"/></svg>',
     sol:   '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" opacity=".9"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></svg>'
   };
-  $("#tripsGrid").innerHTML = CONFIG.saidas.map(s =>
-    '<div class="trip reveal">'
-    + '<div class="trip-top" style="background:'+s.grad+'">'
-    +   (s.tag ? '<span class="trip-tag">'+s.tag+'</span>' : '')
-    +   '<span class="t-ico">'+(ICO[s.ico]||ICO.peixe)+'</span>'
-    +   '<span class="esp">'+s.especie+'</span><h3>'+s.nome+'</h3>'
-    + '</div>'
-    + '<div class="trip-body">'
-    +   '<div class="trip-meta">'+s.meta.map(m=>'<span>'+m+'</span>').join("")+'</div>'
-    +   '<div class="trip-price"><span class="val">'+s.preco+'</span><small>'+s.precoSub+'</small></div>'
-    +   '<a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(CONFIG.mensagens[s.wa]||CONFIG.mensagens.geral)+'">Reservar no WhatsApp</a>'
-    + '</div></div>'
-  ).join("");
-
-  /* Depoimentos */
   const star = '<svg viewBox="0 0 24 24" width="18" height="18"><path fill="#E8A92B" d="M12 1.5l2.85 6.2 6.65.55-5.05 4.45 1.5 6.55L12 15.9 6.1 19.8l1.5-6.55L2.5 8.25l6.65-.55z"/></svg>';
-  $("#depGrid").innerHTML = CONFIG.depoimentos.map(d =>
-    '<div class="dep reveal"><div class="stars">'+star.repeat(5)+' <span class="flag">'+d.flag+'</span></div><p>'+d.texto+'</p><b>'+d.autor+'</b><small>'+d.fonte+'</small></div>'
-  ).join("");
 
-  /* FAQ sanfona */
-  $("#faqList").innerHTML = CONFIG.faq.map(f =>
-    '<div class="faq-item reveal"><button type="button">'+f.q+'</button><div class="faq-a"><p>'+f.a.replace(/\[PREENCHER[^\]]*\]/g, m => '<span class="fill-mark">'+m+'</span>')+'</p></div></div>'
-  ).join("");
-  $$(".faq-item button").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+  function renderSaidas(){
+    const o = OV(); const lab = LABELS[LANG];
+    $("#tripsGrid").innerHTML = CONFIG.saidas.map((s,i) => {
+      const t = (o && o.saidas) ? o.saidas[i] : s;
+      const preco = s.preco === "Consultar" ? lab.consultar : s.preco;
+      return '<div class="trip reveal in">'
+        + '<div class="trip-top" style="background:'+s.grad+'">'
+        +   (t.tag ? '<span class="trip-tag">'+t.tag+'</span>' : '')
+        +   '<span class="t-ico">'+(ICO[s.ico]||ICO.peixe)+'</span>'
+        +   '<span class="esp">'+t.especie+'</span><h3>'+t.nome+'</h3>'
+        + '</div><div class="trip-body">'
+        +   '<div class="trip-meta">'+t.meta.map(m=>'<span>'+m+'</span>').join("")+'</div>'
+        +   '<div class="trip-price"><span class="val">'+preco+'</span><small>'+t.precoSub+'</small></div>'
+        +   '<a class="btn btn-wa" target="_blank" rel="noopener" href="'+waLink(msgs()[s.wa]||msgs().geral)+'">'+lab.reservar+'</a>'
+        + '</div></div>';
+    }).join("");
+  }
+
+  function renderDep(){
+    const o = OV();
+    $("#depGrid").innerHTML = CONFIG.depoimentos.map((d,i) => {
+      const t = (o && o.dep) ? o.dep[i] : d;
+      return '<div class="dep reveal in"><div class="stars">'+star.repeat(5)+' <span class="flag">'+d.flag+'</span></div><p>'+t.texto+'</p><b>'+d.autor+'</b><small>'+t.fonte+'</small></div>';
+    }).join("");
+  }
+
+  function renderFaq(){
+    const o = OV(); const src = (o && o.faq) ? o.faq : CONFIG.faq;
+    $("#faqList").innerHTML = src.map(f =>
+      '<div class="faq-item reveal in"><button type="button">'+f.q+'</button><div class="faq-a"><p>'+f.a.replace(/\[PREENCHER[^\]]*\]/g, m => '<span class="fill-mark">'+m+'</span>')+'</p></div></div>'
+    ).join("");
+    $$(".faq-item button").forEach(b => b.addEventListener("click", () => b.parentElement.classList.toggle("open")));
+  }
 
   /* Álbum de Troféus — overlay que abre por cima (funciona em qualquer contexto) */
   const ALBUM = [
@@ -662,19 +817,38 @@ const INTEGRACOES = { GA4_ID:"", PIXEL_ID:"", FORMSPREE:"", PLANILHA_URL:"", AGE
     {n:"Cação"},{n:"Badejo"},{n:"Corvina"}
   ];
   const aoGrid = $("#aoGrid");
-  if (aoGrid) {
+  function renderAlbum(){
+    if (!aoGrid) return; const lab = LABELS[LANG];
     aoGrid.innerHTML = ALBUM.map(e => e.f
       ? '<figure class="ao-card"><img src="'+e.f+'" alt="'+e.n+'"><div class="ao-body"><b>🥇 '+e.n+'</b><small>'+e.d+'</small></div></figure>'
-      : '<div class="ao-card vaga"><span class="cad">🔒</span><b>'+e.n+'</b><small>vago</small><a target="_blank" rel="noopener" href="'+waLink("Olá! Quero ser o primeiro a fisgar "+e.n+" com a KOA! 🎣")+'">Seja o primeiro →</a></div>'
+      : '<div class="ao-card vaga"><span class="cad">🔒</span><b>'+e.n+'</b><small>'+lab.vago+'</small><a target="_blank" rel="noopener" href="'+waLink(lab.fisgar(e.n))+'">'+lab.primeiro+'</a></div>'
     ).join("");
-    const overlay = $("#albumOverlay");
+  }
+  (function(){
+    const overlay = $("#albumOverlay"); if (!overlay) return;
     const abrir = ev => { if(ev) ev.preventDefault(); overlay.classList.add("open"); document.body.style.overflow="hidden"; };
     const fechar = () => { overlay.classList.remove("open"); document.body.style.overflow=""; };
     const btn = $("#openAlbum"); if (btn) btn.addEventListener("click", abrir);
     $("#aoClose").addEventListener("click", fechar);
     overlay.addEventListener("click", e => { if (e.target === overlay) fechar(); });
     document.addEventListener("keydown", e => { if (e.key === "Escape") fechar(); });
+  })();
+
+  /* ===== Troca de idioma (PT / EN / ES) ===== */
+  function applyLang(lang){
+    LANG = (I18N[lang] || lang === "pt") ? lang : "pt";
+    document.documentElement.lang = LANG;
+    const t = LANG === "pt" ? null : I18N[LANG].t;
+    $$("[data-i18n]").forEach(el => {
+      const k = el.dataset.i18n;
+      el.innerHTML = (t && t[k] != null) ? t[k] : el.dataset.pt;
+    });
+    $$("[data-wa]").forEach(a => { a.href = waLink(msgs()[a.dataset.wa] || msgs().geral); a.target="_blank"; a.rel="noopener"; });
+    renderSaidas(); renderDep(); renderFaq(); renderAlbum();
+    $$("#langsw button").forEach(b => b.classList.toggle("on", b.dataset.lang === LANG));
   }
+  $$("#langsw button").forEach(b => b.addEventListener("click", () => applyLang(b.dataset.lang)));
+  applyLang("pt");
 
   /* Menu mobile + rolagem por JS (funciona até dentro de preview/iframe) */
   const mm = $("#mobileMenu");
